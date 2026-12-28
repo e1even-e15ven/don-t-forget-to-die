@@ -329,6 +329,10 @@ tspan.glt.on{fill:var(--red)}
 .slogans .hash{font-family:var(--mono);color:var(--acid)}
 .slogans .orig{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font:400 13px var(--mono);color:var(--soft)}
 .legal{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px;max-width:78ch}.legal p{font-size:12px;margin:0 0 6px}.legal .lt{text-transform:uppercase;letter-spacing:.14em;color:var(--ink)}
+/* full-width title banner: one line, sized to the page width */
+.hero .banner{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:clamp(14px,2vw,24px);margin-bottom:clamp(4px,1vw,12px)}
+.hero h1{white-space:nowrap;font-size:clamp(20px,calc((100vw - max(10vw,32px)) / 13.4),96px);line-height:1}
+.hero .banner .pre{margin-bottom:8px}
 /* tower */
 .scan{animation:scan 6s linear infinite}
 @keyframes scan{from{transform:translateY(0)}to{transform:translateY(600px)}}
@@ -342,9 +346,11 @@ tspan.glt.on{fill:var(--red)}
 
 <header class="hero band">
 <div class="wrap">
-<div>
+<div class="banner">
 <p class="pre">Ascension Labs proudly presents</p>
 <h1>Don't Forget to Die!<sup>™</sup></h1>
+</div>
+<div>
 <p class="by">Season 1034 // Ultimate Betrayal</p>
 <p class="catch">Trust Nobody. Watch Everybody.</p>
 <p class="lede live">Season streaming now!</p>
