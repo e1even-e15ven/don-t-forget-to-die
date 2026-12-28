@@ -1,0 +1,825 @@
+[
+ {
+  "src": "pictures/sir-tadeusz-rydz.webp",
+  "cap": "Sir Tadeusz Rydz",
+  "tags": [
+   "Sir Tadeusz Rydz",
+   "b1-e-120"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/ulrich-kessel.webp",
+  "cap": "Ulrich Kessel",
+  "tags": [
+   "Ulrich Kessel",
+   "b1-e-120"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-barrow-wight.webp",
+  "cap": "The Barrow-Wight",
+  "tags": [
+   "Barrow-Wights",
+   "b1-e-98"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-griffin.webp",
+  "cap": "The Griffin",
+  "tags": [
+   "Griffins",
+   "b1-e-69"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-wilkolak.webp",
+  "cap": "The Wilkołak",
+  "tags": [
+   "The Wilkołak",
+   "b1-e-75"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-bridge-troll.webp",
+  "cap": "The Bridge Troll",
+  "tags": [
+   "The Bridge Troll",
+   "b1-e-72"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-basilisk.webp",
+  "cap": "The Basilisk",
+  "tags": [
+   "The Basilisk",
+   "b1-e-70"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-smok.webp",
+  "cap": "The Smok",
+  "tags": [
+   "The Smok",
+   "b1-e-68"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/dozynki-night.webp",
+  "cap": "Dożynki Night",
+  "tags": [
+   "Złotgard",
+   "b1-e-5"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-harvest-tournament.webp",
+  "cap": "The Harvest Tournament",
+  "tags": [
+   "b1-e-120"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-three-carp.webp",
+  "cap": "The Three Carp",
+  "tags": [
+   "Targ Ring",
+   "b1-e-16",
+   "b1-e-48"
+  ],
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "src": "pictures/the-chancellery.webp",
+  "cap": "The Chancellery",
+  "tags": [
+   "Hohenwola",
+   "b1-e-15"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/hohenwola-cathedral.webp",
+  "cap": "Hohenwola Cathedral",
+  "tags": [
+   "Hohenwola",
+   "b1-e-15",
+   "b1-e-4"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-long-gallery-ryuhof.webp",
+  "cap": "The Long Gallery, Ryūhof",
+  "tags": [
+   "Ryūhof",
+   "b1-e-14",
+   "b1-e-101"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/throne-room-ryuhof.webp",
+  "cap": "Throne Room, Ryūhof",
+  "tags": [
+   "Ryūhof",
+   "b1-e-14"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/kurhanberg.webp",
+  "cap": "Kurhanberg",
+  "tags": [
+   "Kurhanberg",
+   "b1-e-28"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-blotmoor.webp",
+  "cap": "The Błotmoor",
+  "tags": [
+   "Błotmoor",
+   "b1-e-27"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/feldowice.webp",
+  "cap": "Feldowice",
+  "tags": [
+   "Feldowice",
+   "b1-e-26"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-lianka-valley.webp",
+  "cap": "The Lianka Valley",
+  "tags": [
+   "Lianka valley",
+   "b1-e-25"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/aschenlas.webp",
+  "cap": "Aschenlas",
+  "tags": [
+   "Aschenlas",
+   "b1-e-24"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-krolweg.webp",
+  "cap": "The Królweg",
+  "tags": [
+   "Królweg",
+   "b1-e-23"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/himmelsschody.webp",
+  "cap": "Himmelsschody",
+  "tags": [
+   "Himmelsschody",
+   "b1-e-30"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/zato-ji.webp",
+  "cap": "Zatō-ji",
+  "tags": [
+   "Zatō-ji",
+   "b1-e-29"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/soljima.webp",
+  "cap": "Soljima",
+  "tags": [
+   "Soljima",
+   "b1-e-22"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/mostfurt.webp",
+  "cap": "Mostfurt",
+  "tags": [
+   "Mostfurt",
+   "b1-e-21"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/klosheim.webp",
+  "cap": "Kłosheim",
+  "tags": [
+   "Kłosheim",
+   "b1-e-20"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/wartzhai.webp",
+  "cap": "Wartzhai",
+  "tags": [
+   "Wartzhai",
+   "b1-e-19"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-wartzhai-garrison.webp",
+  "cap": "The Wartzhai Garrison",
+  "tags": [
+   "Wartzhai",
+   "b1-e-19",
+   "b1-e-40"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-ryuhof-palace-guard.webp",
+  "cap": "The Ryūhof Palace Guard",
+  "tags": [
+   "Ryūhof",
+   "b1-e-10",
+   "b1-e-37"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-pale-knot.webp",
+  "cap": "The Pale Knot",
+  "tags": [
+   "e-27",
+   "Soljima"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/nordbrama.webp",
+  "cap": "Nordbrama",
+  "tags": [
+   "Nordbrama",
+   "b1-e-18"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/rzeczhafen.webp",
+  "cap": "Rzeczhafen",
+  "tags": [
+   "Rzeczhafen",
+   "b1-e-17"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-targ-ring.webp",
+  "cap": "The Targ Ring",
+  "tags": [
+   "Targ Ring",
+   "b1-e-16"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/hohenwola.webp",
+  "cap": "Hohenwola",
+  "tags": [
+   "Hohenwola",
+   "b1-e-15"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/ryuhof.webp",
+  "cap": "Ryūhof",
+  "tags": [
+   "Ryūhof",
+   "b1-e-14"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-hobgoblin-chief.webp",
+  "cap": "The Hobgoblin Chief",
+  "tags": [
+   "The Hobgoblin Chief",
+   "b1-e-93"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-rusalka.webp",
+  "cap": "The Rusałka",
+  "tags": [
+   "The Rusałka",
+   "b1-e-97"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-pale-queen.webp",
+  "cap": "The Pale Queen",
+  "tags": [
+   "The Pale Queen",
+   "b1-e-101"
+  ],
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "src": "pictures/old-jarosz.webp",
+  "cap": "Old Jarosz",
+  "tags": [
+   "Old Jarosz",
+   "b1-e-46"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/brother-haru.webp",
+  "cap": "Brother Haru",
+  "tags": [
+   "Brother Haru",
+   "b1-e-45"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/dobromir-eisengrau.webp",
+  "cap": "Dobromir Eisengrau",
+  "tags": [
+   "Dobromir Eisengrau",
+   "b1-e-39"
+  ],
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "src": "pictures/lethe.webp",
+  "cap": "Lethe",
+  "tags": [
+   "Lethe",
+   "e-29"
+  ],
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "src": "pictures/abbess-yue.webp",
+  "cap": "Abbess Yue",
+  "tags": [
+   "Abbess Yue",
+   "b1-e-44"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/kalina-morska.webp",
+  "cap": "Kalina Morska",
+  "tags": [
+   "Kalina Morska",
+   "b1-e-43"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/bolek-szwarc.webp",
+  "cap": "Bolek Szwarc",
+  "tags": [
+   "Bolek Szwarc",
+   "b1-e-47"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/ren-the-pigeon.webp",
+  "cap": "Ren the Pigeon",
+  "tags": [
+   "Ren the Pigeon",
+   "b1-e-49"
+  ],
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "src": "pictures/gertrud-pyzik.webp",
+  "cap": "Gertrud Pyzik",
+  "tags": [
+   "Gertrud Pyzik",
+   "b1-e-48"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/guildmaster-jin-mostowy.webp",
+  "cap": "Guildmaster Jin Mostowy",
+  "tags": [
+   "Guildmaster Jin Mostowy",
+   "b1-e-42"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/lady-agnieszka-kornfeld.webp",
+  "cap": "Lady Agnieszka Kornfeld",
+  "tags": [
+   "Lady Agnieszka Kornfeld",
+   "b1-e-41"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/marshal-ottokar-brandwacht.webp",
+  "cap": "Marshal Ottokar Brandwacht",
+  "tags": [
+   "Marshal Ottokar Brandwacht",
+   "b1-e-40"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/chancellor-siegmar-wolkenrath.webp",
+  "cap": "Chancellor Siegmar Wolkenrath",
+  "tags": [
+   "Chancellor Siegmar Wolkenrath",
+   "b1-e-36"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/primate-augustyn-kalt.webp",
+  "cap": "Primate Augustyn Kalt",
+  "tags": [
+   "Primate Augustyn Kalt",
+   "b1-e-38"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/captain-ludmila-strzelecka.webp",
+  "cap": "Captain Ludmiła Strzelecka",
+  "tags": [
+   "Captain Ludmiła Strzelecka",
+   "b1-e-37"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/princess-bozena.webp",
+  "cap": "Princess Bożena",
+  "tags": [
+   "Princess Bożena",
+   "b1-e-35"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/crown-prince-konrad.webp",
+  "cap": "Crown Prince Konrad",
+  "tags": [
+   "Crown Prince Konrad",
+   "b1-e-34"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/queen-jadwiga.webp",
+  "cap": "Queen Jadwiga",
+  "tags": [
+   "Queen Jadwiga",
+   "b1-e-33"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/king-wenzel-ryuhart.webp",
+  "cap": "King Wenzel Ryūhart",
+  "tags": [
+   "King Wenzel Ryūhart",
+   "b1-e-32"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/oskar-greywold.webp",
+  "cap": "Oskar Greywold",
+  "tags": [
+   "Oskar Greywold",
+   "e-34"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/ysra-kell.webp",
+  "cap": "Ysra Kell",
+  "tags": [
+   "Ysra Kell",
+   "e-33"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/tam-rook.webp",
+  "cap": "Tam Rook",
+  "tags": [
+   "Tam Rook",
+   "e-32"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/the-living-ledger.webp",
+  "cap": "The Living Ledger",
+  "tags": [
+   "e-74"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/linda-marsh.webp",
+  "cap": "Linda Marsh",
+  "tags": [
+   "Linda Marsh",
+   "e-40"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/zeyneb-atar.webp",
+  "cap": "Zeyneb Atar",
+  "tags": [
+   "Zeyneb Atar",
+   "e-26"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/aurelie-ostrava.webp",
+  "cap": "Aurélie Ostrava",
+  "tags": [
+   "Aurélie Ostrava",
+   "e-25"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/sorrow-ostrava.webp",
+  "cap": "Sorrow Ostrava",
+  "tags": [
+   "Sorrow Ostrava",
+   "e-24"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/hana-takeda.webp",
+  "cap": "Hana Takeda",
+  "tags": [
+   "Hana Takeda",
+   "e-39"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/ezren-valcourt.webp",
+  "cap": "Ezren Valcourt",
+  "tags": [
+   "Ezren Valcourt",
+   "e-22"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/thessaly-calder.webp",
+  "cap": "Thessaly Calder",
+  "tags": [
+   "Thessaly Calder",
+   "e-21"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/batbayar-ganbold.webp",
+  "cap": "Batbayar Ganbold",
+  "tags": [
+   "Batbayar Ganbold",
+   "e-38"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/priya-raman.webp",
+  "cap": "Priya Raman",
+  "tags": [
+   "Priya Raman",
+   "e-37"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/sister-hesk.webp",
+  "cap": "Sister Hesk",
+  "tags": [
+   "Sister Hesk",
+   "e-19"
+  ],
+  "w": 1200,
+  "h": 675
+ },
+ {
+  "src": "pictures/brannagh-vell.webp",
+  "cap": "Brannagh Vell",
+  "tags": [
+   "Brannagh Vell",
+   "e-18"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/aldren-kesterane.webp",
+  "cap": "Aldren Kesterane",
+  "tags": [
+   "Aldren Kesterane",
+   "e-17"
+  ],
+  "w": 1200,
+  "h": 800
+ },
+ {
+  "src": "pictures/mateus-ferreira.webp",
+  "cap": "Mateus Ferreira",
+  "tags": [
+   "Mateus Ferreira",
+   "e-36"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/dana-okafor.webp",
+  "cap": "Dana Okafor",
+  "tags": [
+   "Dana Okafor",
+   "e-35"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/vhorza-kael.webp",
+  "cap": "Vhorza Kael",
+  "tags": [
+   "Vhorza Kael",
+   "e-15"
+  ],
+  "w": 1200,
+  "h": 675
+ },
+ {
+  "src": "pictures/iressa-vohl.webp",
+  "cap": "Iressa Vohl",
+  "tags": [
+   "Iressa Vohl",
+   "e-14"
+  ],
+  "w": 1200,
+  "h": 675
+ },
+ {
+  "src": "pictures/rafael-quintero.webp",
+  "cap": "Rafael Quintero",
+  "tags": [
+   "Rafael Quintero",
+   "e-42"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/mei-lin-chou.webp",
+  "cap": "Mei-Lin Chou",
+  "tags": [
+   "Mei-Lin Chou",
+   "e-41"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/corin-slyth.webp",
+  "cap": "Corin Slyth",
+  "tags": [
+   "Corin Slyth",
+   "e-30"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/mother.webp",
+  "cap": "Mother",
+  "tags": [
+   "Mother",
+   "e-28"
+  ],
+  "w": 1152,
+  "h": 768
+ },
+ {
+  "src": "pictures/zlotgard.webp",
+  "cap": "Złotgard",
+  "tags": [
+   "Złotgard",
+   "b1-e-13"
+  ],
+  "w": 1152,
+  "h": 768
+ }
+]

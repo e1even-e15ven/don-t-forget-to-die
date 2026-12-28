@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Forget to Die companion</title>
+<meta name="claude:search" content="A companion website for a tower-fantasy story universe, styled as the System console the gods watch the climb through. Visitors browse and search lorebook entries, click points of interest on a schematic first-floor map, read character and god files, reveal sealed secrets, and read an FAQ. Near-black with grid lines, monospace readouts, and one acid-green accent, under a wireframe tower watched by eyes. Like a game wiki, fan codex, or world guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060909;--ink:#d6e4da;--soft:#8a9a8f;--panel:#0c1212;--line:#1f2c26;--deep:#030505;--blush:#d6e4da;--acid:#c8f02c;--acidink:#c8f02c;--mark:#3b4a08;--red:#ff5a4e;--water:#4fb6c2;--mono:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Mono",ui-monospace,monospace;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h3{font-size:20px;font-weight:500}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--blush);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:15px;margin-right:auto}
+nav a{text-decoration:none;padding:10px 4px;font-weight:600}
+nav a:hover,nav a:focus-visible{color:var(--acid)}
+.hero{background:var(--deep);color:var(--blush)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,72px);font-weight:700}
+.hero h1 sup{font-size:.35em;vertical-align:top;margin-left:4px}
+.by{font-family:"Space Mono",ui-monospace,monospace;font-weight:500;font-size:17px;margin:14px 0 22px;color:var(--acid)}
+.lede{font-size:18px;max-width:34em;margin:0 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:0;list-style:none}
+.facts li{font-size:15px}.facts strong{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:30px;color:var(--acid);font-weight:700}
+.sys{font:14px/1.6 "Space Mono",ui-monospace,monospace;border:1px solid #c8f02c66;background:#c8f02c12;padding:14px 16px;border-radius:4px;max-width:34em}
+.sys span{color:var(--acid)}
+.tower{width:100%;height:auto;max-height:78vh;display:block}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--acid)}
+.btn.p{background:var(--acid);color:#1d2600}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.pin:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--soft);max-width:44em}
+.note{font-size:14px;color:var(--soft)}
+#lore .grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:18px}
+.tabs{display:grid;gap:8px}
+.tabs button,.idx button,.chips button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;text-align:left;cursor:pointer;min-height:44px;padding:8px 12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.idx{display:grid;gap:4px;max-height:46vh;overflow:auto}
+.idx button{border:0;min-height:36px;padding:6px 8px;font-size:15px}
+.idx button:hover{background:var(--panel)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input[type=search]{width:100%;font:16px "Instrument Sans",sans-serif;min-height:46px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.book h3{font-size:clamp(20px,2.4vw,26px);margin:0 0 18px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.sec p{margin:0 0 6px;max-width:70ch}
+.sec p.h{font-weight:600;font-size:17.5px;margin-bottom:10px}
+.sec p.h b,.sec p b{font-family:"Space Mono",monospace;font-weight:400;font-size:14px;color:var(--acidink);margin-right:8px}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.sec a[data-ref]{color:var(--acidink);text-underline-offset:3px}
+.sec p.nu{color:var(--soft);font-style:italic}
+.hid{filter:blur(6px);cursor:pointer;border-radius:4px;background:var(--line)}.hid.shown{filter:none;background:none;cursor:auto}
+.sec.flash,.sec p.flash{animation:fl 1.6s ease-out}
+@keyframes fl{from{background:var(--mark)}}
+.char .h{font-family:"Space Mono",ui-monospace,monospace;font-size:21px;font-weight:500}
+.role{color:var(--soft);margin-top:-4px!important}
+.char dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 16px;margin:12px 0 0}
+.char dt{font-weight:600;font-size:15px}.char dd{margin:0;max-width:62ch}
+.char dt.sub{grid-column:1/-1;font-family:"Space Mono",ui-monospace,monospace;font-weight:500;font-size:14px;color:var(--acidink);margin-top:10px}
+select{width:100%;font:16px "Instrument Sans",sans-serif;min-height:46px;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink);display:none}
+.count{font-size:14px;color:var(--soft);margin:0 0 14px}
+#map{background:var(--panel);border-block:1px solid var(--line)}
+#map .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mapbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}
+.mapbox svg{width:100%;min-width:640px;height:auto;display:block}
+.ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 8}
+.tier{fill:var(--soft);font:500 20px "Space Mono",ui-monospace,monospace}
+.pin{cursor:pointer;outline:none}
+.pin circle.o{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.pin circle.i{fill:var(--ink)}
+.pin.st circle.i{fill:var(--acidink)}
+.pin text{fill:var(--ink);font:600 22px "Instrument Sans",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.pin:hover circle.o,.pin.on circle.o{stroke:var(--acidink);stroke-width:5}
+.pin.on .halo{opacity:1}
+.halo{fill:none;stroke:var(--acidink);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6)}to{transform:scale(1.6);stroke-opacity:0}}
+.road{stroke:var(--ink);opacity:.35}
+.route{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:3 7;opacity:.55}
+.tt rect{fill:var(--bg);stroke:var(--line)}.tt text{fill:var(--ink);font:600 15px "Instrument Sans",sans-serif}
+.pin text.sm{font-size:17px}.pin text.area{font:italic 600 19px "Instrument Sans",sans-serif}.pin.city text{font:700 26px "Space Mono",ui-monospace,monospace}
+.pin rect.ab{fill:var(--bg);fill-opacity:.82;stroke:var(--line);stroke-width:2}.pin.on rect.ab,.pin:hover rect.ab{stroke:var(--acidink);stroke-width:4}.pin.city.on text{fill:var(--acidink)}
+.sec.spoil{border-style:dashed}
+.gs{min-width:min(100%,320px)}select.show{display:block}
+.gk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.gk button span{opacity:.6;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{margin:0;border-radius:0;border:0;border-bottom:2px dashed var(--line);aspect-ratio:1}
+.pic.has{padding:0;border-style:solid;background:none}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:14px 16px 16px;display:grid;gap:6px;align-content:start;flex:1}
+.card h3{font-size:18px}.sub{margin:0;color:var(--soft);font-size:15px}
+.tags{margin:0;display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.sum{margin:0;font-size:15px}.links{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}.links a{color:var(--acidink);font-weight:600}
+.lk,.tie{font:600 14px "Instrument Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--acidink);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.tie.pl{border-style:dashed}
+.more{margin:34px 0 14px;font-size:20px}
+.grid.mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.card.mini .cb{padding:12px 14px 14px;gap:5px}.card.mini h3{font-size:16px}.card.mini .sub{font-size:14px}
+.god{border-top:4px solid var(--acidink)}.god h3{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:17px;overflow-wrap:anywhere}
+.god.void{background:var(--deep);color:var(--blush);--line:#f7ddd733;--soft:#d9b3b6;--ink:#f7ddd7;border-top-color:#c8f02c}.god.void .links a{color:#c8f02c}
+#secrets{background:var(--deep);color:var(--blush);--panel:#ffffff0d;--line:#f7ddd733;--soft:#d9b3b6;--acidink:#c8f02c;--ink:#f7ddd7;--mark:#4d5f0c}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.sc{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:10px;align-content:start;background:var(--panel)}
+.sc .no{margin:0;font-size:13px;color:var(--soft)}.sc h3{font-size:20px}.ties{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.sc .lead p,.sc .secret p{margin:0 0 6px;font-size:15.5px}.lead b{color:var(--acid);margin-right:4px}
+.sc .secret{border-top:1px solid var(--line);padding-top:10px}.sc .secret .h{font-weight:600}
+.sc .reveal{justify-self:start}.sc .reveal.sx{border-color:#ff8a8a}.sc a{color:var(--acid)}
+.sc.flash{animation:fl 1.6s ease-out}
+img[data-zoom]{cursor:zoom-in}
+.figs{display:grid;gap:12px;margin-bottom:16px}.figs figure{margin:0}.figs img{width:100%;height:auto;border-radius:10px;display:block}
+.figs figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.figs.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:-2px 0 14px}.char-fig{max-width:420px}
+.panel .figs{max-height:60vh;overflow:auto}
+#lightbox{position:fixed;inset:0;z-index:20;background:#0d0305ee;display:grid;place-items:center;align-content:center;gap:10px;padding:16px}
+#lightbox[hidden]{display:none}#lightbox img{max-width:min(100%,1200px);max-height:80vh;width:auto;height:auto;border-radius:8px;cursor:auto}
+#lightbox p{color:#f7ddd7;margin:0}#lbx{justify-self:end;font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #c8f02c;background:none;color:#f7ddd7;cursor:pointer}.reveal{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--acidink);background:none;color:var(--ink);cursor:pointer;margin-top:6px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;position:sticky;top:76px}
+.panel h3{font-size:26px;margin-bottom:6px}
+.kind{color:var(--soft);margin:0 0 14px;font-size:15px}
+.pic{aspect-ratio:4/3;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;margin-bottom:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 35%,transparent) 14px 28px);padding:12px}
+.panel ul{margin:0 0 16px;padding-left:20px}
+.badge{display:inline-block;background:var(--acid);color:#1d2600;font-weight:600;font-size:14px;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.w{font-size:14px;color:var(--soft)}
+.bar{height:10px;background:var(--line);border-radius:5px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acidink)}
+.chips{display:grid;gap:14px;margin-top:20px}
+.chips div{display:flex;flex-wrap:wrap;gap:8px}
+.chips p{margin:0;font-weight:600;font-size:14px;width:100%}
+.chips button{min-height:40px;border-radius:999px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px}
+details{border-top:2px solid var(--ink);padding:4px 0 10px}
+summary{font-weight:600;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:"Space Mono",ui-monospace,monospace;color:var(--acidink);width:18px;flex:none}
+details[open] summary::before{content:"–"}
+details p{margin:4px 0 8px 30px;max-width:60ch}
+footer{background:var(--deep);color:var(--blush)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+footer b{font-family:"Space Mono",ui-monospace,monospace;font-size:22px}
+footer p{margin:6px 0 0;opacity:.8;font-size:14px}
+/* tower animation */
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 7s infinite}
+.eye:nth-of-type(2){animation-delay:1.7s}.eye:nth-of-type(3){animation-delay:3.1s}.eye:nth-of-type(4){animation-delay:4.4s}.eye:nth-of-type(5){animation-delay:5.6s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.mote{animation:rise 9s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-520px);opacity:0}}
+.win{animation:flick 5s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.95}50%{opacity:.45}}
+
+/* ===== System console theme ===== */
+body{counter-reset:sec;background-color:var(--bg);background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-.01em}
+h2{text-transform:uppercase;font-size:clamp(26px,3.6vw,40px)}
+section.band{counter-increment:sec;border-top:1px solid var(--line)}
+section.band h2::before{content:"[" counter(sec,decimal-leading-zero) "] ";display:block;font-size:13px;letter-spacing:.2em;color:var(--acid);margin-bottom:10px;font-weight:400}
+nav{background:#030505e6;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav a{font:400 14px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+nav b{font-size:14px;letter-spacing:.04em}
+nav b::before{content:"\25A0  ";color:var(--acid)}
+.hero,#secrets,#map,#gods{background:transparent}
+#map,#secrets{border-block:1px solid var(--line)}
+.hero h1{text-transform:uppercase;font-size:clamp(34px,5.4vw,64px);line-height:1}
+.by{font:400 14px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.facts strong{font-weight:700}
+.facts li{font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.sys{border-radius:0;border-left:3px solid var(--acid);background:#c8f02c0d}
+.btn{border-radius:0;font:700 14px var(--mono);text-transform:uppercase;letter-spacing:.08em;border-width:1px}
+.btn.p{color:#0b1200}
+.btn:not(.p):hover{background:#c8f02c1a}
+.head p{color:var(--soft)}.note{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+label{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
+input[type=search],select{border-radius:0;border-width:1px;background:#050808;font-family:var(--mono);font-size:15px}
+input[type=search]:focus{border-color:var(--acid);outline:none;box-shadow:0 0 0 3px #c8f02c33}
+.tabs button,.idx button,.chips button{border-radius:0;font-size:15px}
+.tabs button[aria-pressed=true],.chips button[aria-pressed=true],.gk button[aria-pressed=true]{background:#c8f02c14;color:var(--acid);border-color:var(--acid)}
+.idx button:hover{background:#ffffff08;color:var(--acid)}
+.chips button{font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.chips p{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--soft)}
+.sec,.card,.sc,.panel,.mapbox{border-radius:0}
+.sec{background:#0a1010cc}
+.sec p.h b,.sec p b{color:var(--acid)}
+.book h3{text-transform:uppercase}
+.char .h{text-transform:uppercase;font-size:19px}
+.char dt{font:400 12.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding-top:3px}
+mark{background:var(--mark);color:#f3ffd0}
+.hid{background:#c8f02c22}
+.card{background:#0a1010e6;transition:border-color .2s}.card:hover{border-color:#c8f02c66}
+.card h3{text-transform:uppercase;font-size:16px;letter-spacing:.02em}
+.tags span{border-radius:0;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.links a{color:var(--acid);font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;text-underline-offset:4px}
+.lk,.tie,.reveal,#lbx{border-radius:0;font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.reveal.sx,.sc .reveal.sx{border-color:var(--red);color:var(--red)}
+.more{text-transform:uppercase;font-size:16px;letter-spacing:.06em;color:var(--soft)}
+/* pictures as feeds the gods are watching */
+.pic{border-radius:0;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.pic.has,.feed{position:relative;overflow:hidden;display:block}
+.pic.has::after,.feed::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000024 3px 4px);box-shadow:inset 0 0 0 1px #c8f02c40,inset 0 0 40px #00000080}
+.pic.has::before,.feed::before{content:"\25CF  FEED";position:absolute;z-index:1;top:8px;left:8px;font:400 11px var(--mono);letter-spacing:.12em;color:#c8f02c;background:#030505b3;padding:2px 6px;pointer-events:none}
+.figs img,#lightbox img{border-radius:0}
+.figs figcaption{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.card .pic{border-bottom:1px solid var(--line)}
+/* gods */
+.god{border-top:2px solid var(--acid)}
+.god.void{background:#000;--ink:#d6e4da;border-top-color:var(--red)}.god.void h3{color:var(--red)}.god.void .links a{color:var(--red)}
+/* secrets */
+#secrets{--panel:#0a1010;--soft:#8a9a8f;--ink:#d6e4da}
+.sc{border-left:3px solid var(--red)}
+.sc .no{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.sc h3{text-transform:uppercase;font-size:17px}
+/* map */
+.mapbox{background:#040707;border-color:var(--line);padding:0;position:relative}
+.mapbox::before{content:"SCHEMATIC // FLOOR 01 // SZERENMARK";position:absolute;top:10px;left:12px;font:400 11px var(--mono);letter-spacing:.16em;color:var(--soft);pointer-events:none;z-index:1}
+.panel{background:#070b0b;border-color:var(--line);border-top:2px solid var(--acid)}
+.panel .rd{margin:0 0 6px;font:400 11.5px var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}
+.panel h3{text-transform:uppercase;font-size:22px}
+.panel ul{list-style:none;padding:0}.panel ul li{padding-left:18px;position:relative;margin-bottom:6px}.panel ul li::before{content:">";position:absolute;left:0;color:var(--acid);font-family:var(--mono)}
+.badge{border-radius:0;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#0b1200}
+.w b{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--acid)}
+.mlab{font:400 13px var(--mono);letter-spacing:.18em;fill:var(--soft)}
+.pin{cursor:pointer}
+.pin text{fill:var(--ink);font:400 16px var(--mono);text-transform:uppercase;letter-spacing:.04em;paint-order:stroke;stroke:#040707;stroke-width:6px;stroke-linejoin:round}
+.pin rect.sq{fill:#040707;stroke:var(--ink);stroke-width:2}
+.pin.st rect.sq{stroke:var(--acid)}
+.pin circle.dot{fill:var(--ink);animation:blinkdot 2.6s ease-in-out infinite}
+.pin.st circle.dot{fill:var(--acid)}
+@keyframes blinkdot{0%,100%{opacity:1}50%{opacity:.35}}
+.pin rect.halo{fill:none;stroke:var(--acid);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.pin.on rect.halo{opacity:1;animation:pulsesq 1.8s ease-out infinite}
+@keyframes pulsesq{from{transform:scale(.7);stroke-opacity:1}to{transform:scale(1.9);stroke-opacity:0}}
+.pin:hover rect.sq,.pin.on rect.sq,.pin:focus-visible rect.sq{stroke:var(--acid);fill:#c8f02c26}
+.pin.on circle.dot{fill:var(--acid)}
+.pin:hover text,.pin.on text{fill:var(--acid)}
+.pin.city text{font:700 22px var(--mono);letter-spacing:.1em}
+.pin text.sm{font-size:13.5px}
+.pin text.area{font:400 14px var(--mono);fill:var(--soft);letter-spacing:.12em}
+.pin rect.ab{fill:#040707cc;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.pin.on rect.ab,.pin:hover rect.ab{stroke:var(--acid);stroke-dasharray:none}.pin.on text.area,.pin:hover text.area{fill:var(--acid)}
+.route{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:2 6;opacity:.8}
+.road{stroke:var(--soft);opacity:.6}
+.tt rect{fill:#040707;stroke:var(--line)}.tt text{fill:var(--soft);font:400 12.5px var(--mono)}
+.pin:focus-visible{outline:none}
+/* void glitch */
+.glitch{margin-top:48px;border:1px dashed var(--red);padding:18px;background:repeating-linear-gradient(0deg,#ff5a4e0a 0 2px,transparent 2px 5px)}
+.err{font:700 clamp(13px,1.6vw,16px) var(--mono);color:var(--red);letter-spacing:.06em;margin:0 0 6px;position:relative;animation:jit 3.2s infinite steps(1)}
+.err::before,.err::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.err::before{color:#4fb6c2;transform:translate(-2px,0);clip-path:inset(0 0 55% 0);opacity:.75;animation:sl 2.7s infinite steps(1)}
+.err::after{color:#c8f02c;transform:translate(2px,0);clip-path:inset(55% 0 0 0);opacity:.75;animation:sl 3.1s infinite reverse steps(1)}
+@keyframes jit{0%,86%,100%{transform:none}88%{transform:translate(3px,-1px)}91%{transform:translate(-4px,1px)}94%{transform:translate(1px,0) skewX(8deg)}}
+@keyframes sl{0%,78%,100%{clip-path:inset(0 0 55% 0)}82%{clip-path:inset(20% 0 40% 0)}90%{clip-path:inset(70% 0 5% 0)}}
+.errsub{font:400 12px var(--mono);color:var(--soft);margin:0 0 18px;text-transform:uppercase;letter-spacing:.1em}
+.god.void{animation:jit 5.3s infinite steps(1);border-top-style:dashed}
+.god.void:nth-child(2){animation-delay:1.3s}.god.void:nth-child(3){animation-delay:2.9s}.god.void:nth-child(4){animation-delay:4.1s}
+.god.void h3::after{content:"_";animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+/* map colours: places white, selection green, Złotgard violet, travel amber */
+.mapbox{--city:#b48cff;--time:#ffb547;--place:#f2f6f3}
+.pin rect.sq,.pin.st rect.sq{stroke:var(--place);fill:#040707}
+.pin circle.dot,.pin.st circle.dot{fill:var(--place)}
+.pin.dist rect.sq{stroke:var(--city)}.pin.dist circle.dot{fill:var(--city)}
+.pin:hover rect.sq,.pin.on rect.sq,.pin:focus-visible rect.sq,.pin.dist:hover rect.sq,.pin.dist.on rect.sq{stroke:var(--acid);fill:#c8f02c26}
+.pin:hover circle.dot,.pin.on circle.dot,.pin.dist:hover circle.dot,.pin.dist.on circle.dot{fill:var(--acid)}
+.pin.st text{font-size:19px;font-weight:700}
+.pin line.ul{stroke:var(--place);stroke-width:2}.pin:hover line.ul,.pin.on line.ul{stroke:var(--acid)}
+.ring2{fill:var(--city);fill-opacity:.05;stroke:var(--city);stroke-width:2;stroke-dasharray:8 5;transition:fill-opacity .25s}
+.pin.city text.cname,.pin.city:hover text.cname,.pin.city.on text.cname{fill:var(--city);transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.pin.city:hover text.cname,.pin.city:focus-visible text.cname{transform:scale(1.14)}
+.pin.city:hover .ring2,.pin.city:focus-visible .ring2{animation:ringp 1.3s ease-in-out infinite;fill-opacity:.1}
+.pin.city.on .ring2{stroke-dasharray:none}
+@keyframes ringp{50%{stroke-width:4.5;fill-opacity:.16}}
+.road{stroke:var(--city);opacity:.55}
+.rt{cursor:default}.rt line.hit{stroke:transparent;stroke-width:16}
+.rt line.route{stroke:var(--place);stroke-width:2;stroke-dasharray:3 6;opacity:.65;transition:stroke .15s}
+.rt .tt rect{fill:#040707;stroke:#8a9a8f;stroke-width:1.5}.rt .tt text{fill:var(--place);font:700 14px var(--mono)}
+.rt:hover line.route{stroke:var(--time);opacity:1;stroke-width:3;stroke-dasharray:none}
+.rt:hover .tt rect{stroke:var(--time);fill:#2a1d07}.rt:hover .tt text{fill:var(--time)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend u{color:#f2f6f3;text-underline-offset:3px}
+.lg{width:12px;height:12px;border:2px solid;display:inline-block}.lg.pl{border-color:#f2f6f3}.lg.sel{border-color:#c8f02c;background:#c8f02c40}.lg.zl{border-color:#b48cff}.lg.tm{border-color:#ffb547;background:#2a1d07}
+/* map label styles: wilds boxed in solid white, travel times in dashed gray */
+.pin rect.ab{fill:#040707e6;stroke:var(--place);stroke-width:1.5;stroke-dasharray:none}
+.pin text.area{fill:var(--place)}
+.pin.on rect.ab,.pin:hover rect.ab{stroke:var(--acid);fill:#c8f02c1f}.pin.on text.area,.pin:hover text.area{fill:var(--acid)}
+.rt .tt rect{fill:#040707e6;stroke:#8a9a8f;stroke-width:1.5;stroke-dasharray:4 4}.rt .tt text{fill:#8a9a8f}
+.rt:hover .tt rect{stroke:var(--time);fill:#2a1d07;stroke-dasharray:none}.rt:hover .tt text{fill:var(--time)}
+.legend .lg.tm{border-style:dashed;border-color:#8a9a8f;background:none}
+/* back to top */
+#totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:15;width:48px;height:48px;display:grid;place-items:center;background:#030505e6;border:1px solid var(--acid);color:var(--acid);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,background .2s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#totop:hover{background:#c8f02c26}#totop:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+#totop svg{width:20px;height:20px}
+/* faq and footer */
+details{border-top:1px solid var(--line)}
+summary{font-size:17px}summary::before{content:">";color:var(--acid)}details[open] summary::before{content:"v"}
+footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--soft)}
+footer b{text-transform:uppercase;font-size:18px;color:var(--ink)}
+#lightbox{background:#030505f2}#lbx{border-width:1px;color:var(--ink)}
+/* tower */
+.scan{animation:scan 6s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(600px)}}
+@media(max-width:860px){.hero .wrap,#lore .grid,#map .grid,#faq .grid{grid-template-columns:minmax(0,1fr)}.side,.panel{position:static}.idx{display:none}select{display:block}.char dl{grid-template-columns:minmax(0,1fr)}.char dd{margin-bottom:6px}.tower{max-height:56vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Site"><div class="wrap"><b>Don't Forget to Die!™</b><a href="#lore">Lorebooks</a><a href="#people">Characters</a><a href="#gods">Gods</a><a href="#map">Map</a><a href="#secrets">Secrets</a><a href="#faq">FAQ</a></div></nav>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>Don't Forget to Die!<sup>™</sup></h1>
+<p class="by">By Ascension Labs</p>
+<p class="lede">Ordinary people are taken from Earth and set down in a tower made of whole worlds. A cold, formal System runs it. Gods watch it as their favourite show, and back the climbers who amuse them.</p>
+<ul class="facts">
+<li><strong>99,999</strong>floors</li>
+<li><strong>40</strong>climbers per floor</li>
+<li><strong>7</strong>days per floor</li>
+<li><strong>5</strong>factions</li>
+<li><strong>20</strong>gods</li>
+<li><strong>01</strong>current floor: Szerenmark</li>
+</ul>
+<div class="cta"><a class="btn p" href="#lore">Read the lorebooks</a><a class="btn" href="#map">Open the map</a></div>
+<p class="sys"><span>SYSTEM NOTICE</span><br>Lorebooks I and II are now available to climbers. Floor One secrets remain sealed until requested. Thank you for your compliance.</p>
+</div>
+
+<svg class="tower" viewBox="0 0 600 680" role="img" aria-label="A ten-floor wireframe tower drawn in green lines on a dark grid, watched by five eyes. Floor 01-00426, Szerenmark, is lit. Viewers 4.137682915E15, sponsors 20, climbers 3,999,961 remaining.">
+<defs>
+<pattern id="hg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c8f02c" stroke-opacity=".07"/></pattern>
+<clipPath id="tw"><path d="M215 680 C230 470 255 250 278 70 L322 70 C345 250 370 470 385 680Z"/></clipPath>
+<linearGradient id="scg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f02c" stop-opacity="0"/><stop offset="1" stop-color="#c8f02c" stop-opacity=".22"/></linearGradient>
+</defs>
+<rect width="600" height="680" fill="#030505"/>
+<rect width="600" height="680" fill="url(#hg)"/>
+<rect x=".5" y=".5" width="599" height="679" fill="none" stroke="#1f2c26"/>
+<g font-family="Space Mono, ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#8a9a8f">
+<text x="18" y="28">OBSERVATION FEED // F01-00426</text>
+<text x="582" y="28" text-anchor="end" fill="#c8f02c">&#9679; LIVE</text>
+</g>
+<g fill="none" stroke="#c8f02c" stroke-width="1.5" stroke-opacity=".55">
+<path d="M24 40 V58 M24 40 H42 M576 40 V58 M576 40 H558 M24 640 V622 M24 640 H42 M576 640 V622 M576 640 H558"/>
+</g>
+<g class="eye"><path d="M60 170 Q105 135 150 170 Q105 205 60 170Z" fill="#030505" stroke="#d6e4da" stroke-width="2"/><circle cx="105" cy="170" r="15" fill="none" stroke="#c8f02c" stroke-width="2"/><circle cx="105" cy="170" r="6" fill="#c8f02c"/></g>
+<g class="eye"><path d="M440 130 Q492 92 544 130 Q492 168 440 130Z" fill="#030505" stroke="#d6e4da" stroke-width="2"/><circle cx="492" cy="130" r="17" fill="none" stroke="#c8f02c" stroke-width="2"/><circle cx="496" cy="128" r="7" fill="#c8f02c"/></g>
+<g class="eye"><path d="M370 64 Q400 44 430 64 Q400 84 370 64Z" fill="#030505" stroke="#d6e4da" stroke-width="1.5" opacity=".8"/><circle cx="400" cy="64" r="8" fill="none" stroke="#c8f02c" stroke-width="1.5"/><circle cx="398" cy="65" r="3.5" fill="#c8f02c"/></g>
+<g class="eye"><path d="M150 76 Q178 57 206 76 Q178 95 150 76Z" fill="#030505" stroke="#d6e4da" stroke-width="1.5" opacity=".8"/><circle cx="178" cy="76" r="8" fill="none" stroke="#c8f02c" stroke-width="1.5"/><circle cx="181" cy="76" r="3.5" fill="#c8f02c"/></g>
+<g class="eye"><path d="M470 250 Q500 228 530 250 Q500 272 470 250Z" fill="#030505" stroke="#d6e4da" stroke-width="1.5" opacity=".65"/><circle cx="500" cy="250" r="8" fill="none" stroke="#c8f02c" stroke-width="1.5"/><circle cx="497" cy="251" r="3.5" fill="#c8f02c"/></g>
+<g fill="none" stroke="#8a9a8f" stroke-opacity=".5">
+<ellipse cx="300" cy="650" rx="330" ry="52"/><ellipse cx="300" cy="650" rx="260" ry="38"/><ellipse cx="300" cy="650" rx="190" ry="25"/>
+<ellipse cx="150" cy="600" rx="140" ry="26"/><ellipse cx="470" cy="610" rx="150" ry="28"/>
+</g>
+<path d="M215 680 C230 470 255 250 278 70 L322 70 C345 250 370 470 385 680Z" fill="#c8f02c" fill-opacity=".05" stroke="#c8f02c" stroke-width="2.5"/>
+<g clip-path="url(#tw)">
+<g stroke="#c8f02c" stroke-opacity=".45" stroke-width="1.5">
+<line x1="200" y1="118" x2="400" y2="118"/><line x1="200" y1="168" x2="400" y2="168"/><line x1="200" y1="222" x2="400" y2="222"/><line x1="200" y1="280" x2="400" y2="280"/><line x1="200" y1="342" x2="400" y2="342"/><line x1="200" y1="408" x2="400" y2="408"/><line x1="200" y1="478" x2="400" y2="478"/><line x1="200" y1="552" x2="400" y2="552"/><line x1="200" y1="630" x2="400" y2="630"/>
+<line x1="300" y1="70" x2="300" y2="680" stroke-dasharray="4 8"/>
+</g>
+<g fill="none" stroke="#d6e4da" stroke-width="1.5" class="win">
+<rect x="296" y="86" width="7" height="15"/><rect x="296" y="136" width="7" height="15"/><rect x="281" y="188" width="7" height="15"/><rect x="312" y="188" width="7" height="15"/><rect x="278" y="244" width="7" height="15"/><rect x="315" y="244" width="7" height="15"/><rect x="275" y="302" width="8" height="17"/><rect x="317" y="302" width="8" height="17"/><rect x="271" y="366" width="9" height="19"/><rect x="320" y="366" width="9" height="19"/><rect x="268" y="432" width="10" height="21"/><rect x="322" y="432" width="10" height="21"/><rect x="264" y="504" width="11" height="23"/><rect x="325" y="504" width="11" height="23"/><rect x="261" y="578" width="12" height="25"/><rect x="327" y="578" width="12" height="25"/><rect x="252" y="644" width="13" height="22"/><rect x="335" y="644" width="13" height="22"/>
+</g>
+<rect x="294" y="644" width="13" height="22" fill="#c8f02c"/>
+<rect class="scan" x="200" y="40" width="200" height="40" fill="url(#scg)"/>
+</g>
+<path d="M270 72 L300 18 L330 72Z" fill="#030505" stroke="#c8f02c" stroke-width="2.5"/>
+<g fill="#c8f02c">
+<rect class="mote" x="120" y="640" width="4" height="4" style="animation-delay:0s"/><rect class="mote" x="250" y="660" width="3" height="3" style="animation-delay:2s"/><rect class="mote" x="420" y="650" width="4" height="4" style="animation-delay:4s"/><rect class="mote" x="520" y="660" width="3" height="3" style="animation-delay:6s"/><rect class="mote" x="360" y="670" width="3" height="3" style="animation-delay:7.5s"/>
+</g>
+<g font-family="Space Mono, ui-monospace, monospace" font-size="10" fill="#c8f02c" fill-opacity=".55" letter-spacing="1"><text x="335" y="98">F10</text><text x="341" y="147">F09</text><text x="347" y="199">F08</text><text x="354" y="255">F07</text><text x="361" y="315">F06</text><text x="368" y="379">F05</text><text x="375" y="447">F04</text><text x="381" y="519">F03</text><text x="388" y="595">F02</text></g>
+<g font-family="Space Mono, ui-monospace, monospace" font-weight="700" fill="#c8f02c">
+<text x="404" y="318" font-size="25.9">F01-00426</text>
+<text x="404" y="350" font-size="25.9">"SZERENMARK"</text>
+</g>
+<path d="M404 362 H594 M499 362 V655 H386" fill="none" stroke="#c8f02c" stroke-width="2"/><rect x="495" y="358" width="8" height="8" fill="#030505" stroke="#c8f02c" stroke-width="2"/><rect x="495" y="651" width="8" height="8" fill="#030505" stroke="#c8f02c" stroke-width="2"/><circle cx="386" cy="655" r="3.5" fill="#c8f02c"/>
+<g font-family="Space Mono, ui-monospace, monospace" fill="#c8f02c">
+<path d="M12 299 V513 M12 299 H20 M12 513 H20" stroke="#c8f02c" stroke-opacity=".5" fill="none"/>
+<text x="24" y="323" font-size="13.9" letter-spacing="2">VIEWERS</text>
+<text x="22" y="352" font-size="25.3" font-weight="700">4.137682915E15</text>
+<text x="24" y="387" font-size="13.9" letter-spacing="2">SPONSORS</text>
+<text x="22" y="417" font-size="25.3" font-weight="700">20</text>
+<text x="24" y="452" font-size="13.9" letter-spacing="2">CLIMBERS</text>
+<text x="22" y="481" font-size="25.3" font-weight="700">3,999,961</text>
+<text x="24" y="503" font-size="13.9" letter-spacing="2">REMAINING</text>
+</g>
+</svg>
+</div>
+</header>
+
+<section id="lore" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Lorebooks</h2><p>Browse by book and section, or search every entry at once.</p></div>
+<p class="note">Cross-references like (see 9.4) are links. The gods' true names and the floor's secrets stay hidden until you choose to reveal them.</p>
+</div>
+<div class="grid">
+<aside class="side">
+<div><label for="q">Search all entries</label><input id="q" type="search" placeholder="Try Revel, crown, or Wartzhai" autocomplete="off"></div>
+<div class="tabs" id="tabs"></div>
+<div><label for="jump">Sections</label><select id="jump"></select><div class="idx" id="idx"></div></div>
+</aside>
+<div class="book" id="book"></div>
+</div>
+</div>
+</section>
+
+<section id="people" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Characters and creatures</h2><p>Everyone a climber can meet, fight, or flee from. The full detail stays in the lorebooks.</p></div>
+<div class="gs"><label for="gq">Search the gallery</label><input id="gq" type="search" placeholder="Try Knot, level 10, or Aschenlas" autocomplete="off"></div>
+</div>
+<div class="chips gk" id="gchips"></div>
+<div class="grid" id="grid"></div>
+<h3 class="more" id="morehead" hidden></h3>
+<div class="grid mini" id="grid2"></div>
+</div>
+</section>
+
+<section id="gods" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>The Gods</h2><p>Twenty gods sponsor the climbers who amuse them, while the whole universe watches.</p></div>
+<p class="note">Each god appears under the handle it uses on the System. Their true names stay hidden in the lorebook until you tap them.</p>
+</div>
+<div class="grid" id="ggrid"></div>
+<div class="glitch" role="group" aria-label="Display error: records that do not exist">
+<p class="err" data-t="ERR 0x0000 // SPONSOR TABLE RETURNED RECORDS THAT DO NOT EXIST">ERR 0x0000 // SPONSOR TABLE RETURNED RECORDS THAT DO NOT EXIST</p>
+<p class="errsub">Unregistered entities. Origin: the Void. These entries are not sponsors and should not be displayed.</p>
+<div class="grid" id="vgrid"></div>
+</div>
+</div>
+</section>
+
+<section id="map" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Floor 1: Szerenmark</h2><p>A late-medieval kingdom in the last week of harvest, a few days from naming its next king. Every faction wants the crown. Tap a place to see what's known about it.</p></div>
+<p class="note">Drawn from the Floor One lorebook's places and travel times on foot. Not to scale.</p>
+</div>
+<div class="grid">
+<div>
+<div class="mapbox scroll"><svg id="mapsvg" viewBox="0 0 1000 720" role="group" aria-label="Schematic map of Floor 1"></svg></div>
+<p class="legend"><span><i class="lg pl"></i>Place</span><span><i class="lg sel"></i>Selected</span><span><i class="lg zl"></i>Złotgard and its districts</span><span><i class="lg tm"></i>Travel time on foot</span><span><u>Underlined</u> Faction arrival point</span></p>
+<div class="chips" id="chips"></div>
+</div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="secrets" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Secrets of Szerenmark</h2><p>Sixteen truths the court is hiding. Each starts sealed: show its clues first, then reveal the secret when you're ready to be spoiled.</p></div>
+<div class="gs"><label for="sf">Tied to</label><select id="sf" class="show"></select></div>
+</div>
+<div class="sgrid" id="sgrid"></div>
+</div>
+</section>
+
+<section id="faq" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Questions climbers ask</h2><p>How the Tower works, before it works on you.</p></div>
+<p class="note">Answers drawn from Lorebook I.</p>
+</div>
+<div class="grid" id="faqs"></div>
+</div>
+</section>
+
+<button type="button" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L17 11 M10 3 L3 11 M10 3 V18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Picture"><button type="button" id="lbx">Close</button><img alt=""><p></p></div>
+
+<footer class="band">
+<div class="wrap">
+<div><b>Don't Forget to Die!™</b><p>By Ascension Labs</p></div>
+<p>A working draft.</p>
+</div>
+</footer>
+
+<script>
+{
+const books=[
+{title:"Lorebook I: Don't Forget to Die - The Tower",src:'data/lorebook-1.json',secs:null},
+{title:"Lorebook II: Szerenmark - Floor One",src:'data/lorebook-2.json',secs:null}];
+
+const places=[
+{n:'Złotgard',sec:13,x:520,y:405,k:'city'},
+{n:'Ryūhof',sec:14,x:528,y:362,k:'dist',never:1},
+{n:'Hohenwola',sec:15,x:572,y:392,k:'dist'},
+{n:'Targ Ring',sec:16,x:505,y:415,k:'dist'},
+{n:'Rzeczhafen',sec:17,x:540,y:458,k:'dist'},
+{n:'Nordbrama',sec:18,x:468,y:356,k:'dist'},
+{n:'Wartzhai',sec:19,x:555,y:178,k:'town',s:'Charnel Legion arrival'},
+{n:'Kłosheim',sec:20,x:585,y:618,k:'town',s:'Adamantine Writ arrival'},
+{n:'Mostfurt',sec:21,x:295,y:572,k:'town',s:'Insatiate Revel arrival'},
+{n:'Soljima',sec:22,x:790,y:648,k:'town',s:'Pale Knot arrival'},
+{n:'Królweg',sec:23,x:505,y:262,k:'area'},
+{n:'Aschenlas',sec:24,x:300,y:300,k:'area'},
+{n:'Lianka valley',sec:25,x:410,y:520,k:'area'},
+{n:'Feldowice',sec:26,x:590,y:535,k:'area'},
+{n:'Błotmoor',sec:27,x:745,y:510,k:'area'},
+{n:'Kurhanberg',sec:28,x:118,y:268,k:'town'},
+{n:'Zatō-ji',sec:29,x:895,y:420,k:'town',s:'Hierophant Circle arrival'},
+{n:'Himmelsschody',sec:30,x:600,y:72,k:'peak',never:1}];
+const routes=[['Targ Ring','Feldowice','31.5','1 h',.7],['Rzeczhafen','Lianka valley','31.6','30 min'],['Rzeczhafen','Błotmoor','31.7','2 h'],['Nordbrama','Królweg','31.8','30 min'],['Królweg','Wartzhai','31.9','5 h',.35],['Królweg','Aschenlas','31.10','2 h'],['Aschenlas','Kurhanberg','31.11','3 h'],['Wartzhai','Himmelsschody','31.12','3 h'],['Lianka valley','Mostfurt','31.13','4 h'],['Feldowice','Kłosheim','31.14','3 h'],['Mostfurt','Kłosheim','31.15','5 h'],['Błotmoor','Soljima','31.16','3 h'],['Błotmoor','Zatō-ji','31.17','3 h'],['Ryūhof','Hohenwola','31.1'],['Hohenwola','Targ Ring','31.2'],['Targ Ring','Rzeczhafen','31.3'],['Targ Ring','Nordbrama','31.4']];
+
+const faqs=[
+['What is Don\'t Forget to Die!?','A death game watched by gods. Ordinary people taken from Earth must cross the Tower one floor at a time, and every floor is a whole world with its own people, history, and dangers.'],
+['Who are the climbers?','People from every country and walk of life, most of them taken in the middle of an ordinary day. They remember their whole lives but not the moment they were taken, arrive with only the clothes they wear, and understand every floor\'s languages. You are Climber #41.'],
+['How long does a floor last?','Seven days from arrival, or until one faction is credited with the floor\'s objective. Only one ever gets the credit, whatever alliances helped it.'],
+['Do I have to join a faction?','No. You can join a faction, leave it, or betray it, and betrayal is never forgotten. Climbers who join none arrive somewhere at random and face the climb as Wanderers.'],
+['How do I get stronger?','Only through sponsorship. A god backs you once its favor runs high enough, you can hold two sponsors at once, and each level they grant raises an attribute and teaches a skill.'],
+['What do the gods want to see?','Feats: kills and duels, nerve at the brink of death, mercy and kept oaths, deception and bargains, seduction and spectacle, and progress toward the objective. Each god loves some feats and despises others, and they tire of the same one repeated in a day.'],
+['What if I\'m not at the Stair when the floor ends?','You\'re carried up anyway, but your sponsors\' favor drops and your companions are parted from you.'],
+['Is death permanent?','Yes. A sponsor can pull you back once per floor, and it always collects. With no sponsor, or after that rescue is spent, you stay dead.'],
+['Can I tell the natives they live in a tower?','That\'s a breach. Every god\'s favor drops and the most offended god curses you. Breach again while carrying three curses and Administration flags you, and every native on the floor turns hostile.'],
+['What does magic cost?','Your body. Attunement wakes at the third level, and overreaching brings nosebleeds, shaking hands, and fever. A climber who keeps casting can spend themselves into collapse.'],
+['How big can my party be?','You and two companions.'],
+['What carries to the next floor?','Faction, rank, skills, magic, blessings, the gods\' relics, bonds, standing, and favor. Levels, gold, and ordinary gear stay behind.']];
+
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const q=$('q'),tabs=$('tabs'),idx=$('idx'),jump=$('jump'),book=$('book');
+let cur=0;
+try{const s=localStorage.getItem('dftd-book');if(s!==null&&books[+s])cur=+s}catch(e){}
+const rx=qq=>new RegExp(esc(qq).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+const hl=(s,qq)=>{const t=esc(s);return qq?t.replace(rx(qq),m=>'<mark>'+m+'</mark>'):t};
+const fmt=(s,qq,pre='')=>{let o='',i=0;for(const m of s.matchAll(/see (Lorebook [IVX]+ )?(\d+)(?:\.(\d+))?/g)){o+=hl(s.slice(i,m.index),qq);const t=hl(m[0],qq),id=pre+(m[3]&&m[3]!=='0'?`e-${m[2]}-${m[3]}`:`e-${m[2]}`);o+=m[1]?t:`<a href="#${id}" data-ref="${id}">${t}</a>`;i=m.index+m[0].length}return o+hl(s.slice(i),qq)};
+const has=(s,l)=>s.toLowerCase().includes(l);
+
+function secHtml(s,qq,lq,pre){
+  if(s.spoil&&!fullSecret.has(s.n))return'';
+  if(s.char){
+    const c=s.char,all=[c.name,c.role||'',...c.f.map(f=>f.h||`${f.k}: ${f.v}`)].join(' ');
+    if(lq&&!has(all,lq))return'';
+    const rows=c.f.map(f=>f.h?`<dt class="sub">${esc(f.h)}</dt>`:`<dt>${hl(f.k,qq)}</dt><dd>${fmt(f.v,qq,pre)}</dd>`).join('');
+    const cf=lq?'':figs(`${pre}e-${s.n}`);
+    return `<article class="sec char" id="${pre}e-${s.n}">${cf?`<div class="figs row char-fig">${cf}</div>`:''}<p class="h"><b>${s.n}</b>${hl(c.name,qq)}</p><p class="role">${c.age?(/^\d+$/.test(c.age)?esc(c.age)+' years old':'Age '+esc(c.age).toLowerCase())+' · ':''}${hl(c.role||'',qq)}</p><dl>${rows}</dl></article>`;
+  }
+  const head=`${s.t}: ${s.d}`,hm=!lq||has(head,lq);
+  const es=s.e.filter(e=>!lq||hm||has(`${e.l}: ${e.x}`,lq));
+  if(lq&&!hm&&!es.length)return'';
+  const fg=lq?'':figs(`${pre}e-${s.n}`);
+  return `<article class="sec" id="${pre}e-${s.n}">${fg?`<div class="figs row">${fg}</div>`:''}<p class="h"><b>${s.n}.0</b>${fmt(head,qq,pre)}</p>${es.map(e=>`<p id="${pre}e-${e.n.replace('.','-')||s.n+'-x'}"${/Narrative Use$/.test(e.l)?' class="nu"':''}><b>${e.n||'·'}</b>${/True Name$/.test(e.l)?`${hl(e.l,qq)}: <span class="hid" tabindex="0" role="button" aria-label="Reveal the true name">${fmt(e.x,qq,pre)}</span>`:fmt(`${e.l}: ${e.x}`,qq,pre)}</p>`).join('')}</article>`;
+}
+function countHits(b,lq,pre){let n=0;for(const s of b.secs){if(s.spoil&&!fullSecret.has(s.n))continue;if(s.char){if(has([s.char.name,s.char.role||'',...s.char.f.map(f=>f.h||`${f.k}: ${f.v}`)].join(' '),lq))n++;continue}if(has(`${s.t}: ${s.d}`,lq))n++;n+=s.e.filter(e=>has(`${e.l}: ${e.x}`,lq)).length}return n}
+const shown=new Set(),fullSecret=new Set();
+const label=(s,pre)=>s.char?s.char.name:s.spoil==='secret'&&!shown.has(pre+s.n)?'A hidden secret':s.t;
+
+function drawLore(){
+  const qq=q.value.trim(),lq=qq.toLowerCase();
+  tabs.innerHTML=books.map((b,i)=>`<button type="button" data-b="${i}" aria-pressed="${!qq&&i===cur}">${esc(b.title)}</button>`).join('');
+  const list=(qq?books:[books[cur]]).filter(b=>b.secs);
+  let html='',hits=0;
+  for(const b of list){
+    if(b.pending){if(!qq)html+=`<h3>${esc(b.title)}</h3><div class="sec"><p>This book is waiting for the Floor 1 lorebook text. Its places already sit on the map below.</p></div>`;continue}
+    const pre=books.indexOf(b)?`b${books.indexOf(b)}-`:'';
+    let lp=null;const body=b.secs.map(s=>{if(s.spoil&&!fullSecret.has(s.n)){if(qq||lp===s.spoil)return'';lp=s.spoil;return `<article class="sec spoil" id="${pre}e-${s.n}"><p class="h">${s.spoil==='secret'?'Secrets':'Leads'}</p><p class="w">Szerenmark's ${s.spoil==='secret'?'secrets':'leads'} are kept sealed in their own section, tied to the characters and places they touch.</p><a class="reveal" href="#secrets">Open Secrets</a></article>`}if(!s.spoil)lp=null;return secHtml(s,qq,lq,pre)}).join('');
+    if(lq)hits+=countHits(b,lq,pre);
+    if(body)html+=`<h3>${esc(b.title)}</h3>${b.note&&!qq?`<p class="count">${esc(b.note)}</p>`:''}${body}`;
+  }
+  if(!books[cur].secs&&!qq)html='<p class="count">Opening the lorebook…</p>';
+  book.innerHTML=(qq?`<p class="count">${hits} matching ${hits===1?'entry':'entries'} for “${esc(qq)}”</p>`:'')+(html||'<p>No entries match that search yet.</p>');
+  const secs=qq?[]:(books[cur].secs||[]).filter(s=>!s.spoil||fullSecret.has(s.n)),cp=cur?`b${cur}-`:'';
+  idx.innerHTML=secs.map(s=>`<button type="button" data-go="${cp}e-${s.n}">${s.n}. ${esc(label(s,cp))}</button>`).join('');
+  jump.innerHTML=`<option value="">Jump to a section</option>`+secs.map(s=>`<option value="${cp}e-${s.n}">${s.n}. ${esc(label(s,cp))}</option>`).join('');
+  jump.disabled=!secs.length;
+}
+function go(id){
+  let el=document.getElementById(id);
+  if(!el&&q.value){q.value='';drawLore();el=document.getElementById(id)}
+  if(!el)return;
+  el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;cur=+b.dataset.b;q.value='';try{localStorage.setItem('dftd-book',cur)}catch(err){}drawLore();book.scrollIntoView({block:'start'})});
+idx.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+jump.addEventListener('change',()=>{if(jump.value)go(jump.value)});
+function openRef(id){const b=+((id.match(/^b(\d+)-/)||[0,0])[1]);if(b===1){const n=+(id.match(/e-(\d+)/)||[0,0])[1],s=(books[1].secs||[]).find(x=>x.n===n);if(s&&s.spoil&&!fullSecret.has(n)){goSecret(n);return}}if(q.value||cur!==b){q.value='';cur=b;drawLore()}const t=document.getElementById(id)?id:id.replace(/-\d+$/,'');if(document.getElementById(t))go(t)}
+book.addEventListener('click',e=>{const r=e.target.closest('[data-rev]');if(r){shown.add(r.dataset.rev);const id=r.closest('article').id;drawLore();go(id);return}const a=e.target.closest('[data-ref]');if(!a)return;e.preventDefault();openRef(a.dataset.ref)});
+book.addEventListener('click',e=>{const h=e.target.closest('.hid');if(h){h.classList.add('shown');h.removeAttribute('role');h.removeAttribute('aria-label')}});
+book.addEventListener('keydown',e=>{const h=e.target.closest('.hid');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
+q.addEventListener('input',drawLore);
+drawLore();
+const loaded=Promise.all(books.filter(b=>b.src).map(b=>fetch(b.src).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{b.secs=d.secs}).catch(()=>{b.secs=[];b.err=1})))
+.then(()=>{drawLore();if(books.some(b=>b.err))book.insertAdjacentHTML('afterbegin','<p class="count">The lorebook file could not be loaded. Opening the site from a web address, not from a file on disk, fixes this.</p>');const h=location.hash.slice(1),m=h.match(/^(?:b(\d+)-)?e-\d+/);if(m){cur=+(m[1]||0);drawLore();go(h)}});
+
+/* map */
+let pics=[];
+const bare=x=>x.replace(/^The /,'');
+const picsFor=t=>pics.filter(p=>p.tags.includes(t)).sort((x,y)=>(bare(y.cap)===bare(t))-(bare(x.cap)===bare(t)));
+const img=p=>`<img src="${esc(p.src)}" alt="${esc(p.cap)}" width="${+p.w||1200}" height="${+p.h||800}" loading="lazy" data-zoom="${esc(p.src)}" data-cap="${esc(p.cap)}">`;
+const pic=(name,cls='pic')=>{const f=picsFor(name)[0];return f?`<div class="${cls} has">${img(f)}</div>`:`<div class="${cls}">Picture of ${esc(name)} goes here</div>`};
+const figs=t=>picsFor(t).map(p=>`<figure><span class="feed">${img(p)}</span><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
+const svg=$('mapsvg'),panel=$('panel'),chips=$('chips');
+const P=Object.fromEntries(places.map(p=>[p.n,p]));
+const floor=()=>books[1].secs||[];
+const fsec=n=>floor().find(s=>s.n===n);
+const terrain=`<defs>
+<pattern id="mg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c8f02c" stroke-opacity=".06"/></pattern>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#8a9a8f" fill-opacity=".55"/></pattern>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5H10" stroke="#c8f02c" stroke-opacity=".28" stroke-width="1"/></pattern>
+<pattern id="reed" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M3 9H9 M10 3H14" stroke="#4fb6c2" stroke-opacity=".45" stroke-width="1.2"/></pattern>
+<pattern id="wave" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q6 1 12 5 T24 5" fill="none" stroke="#4fb6c2" stroke-opacity=".5" stroke-width="1.2"/></pattern>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#8a9a8f" stop-opacity=".35"/><stop offset="1" stop-color="#8a9a8f" stop-opacity="0"/></linearGradient>
+<linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#8a9a8f" stop-opacity=".35"/><stop offset="1" stop-color="#8a9a8f" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1000" height="720" fill="#040707"/><rect width="1000" height="720" fill="url(#mg)"/>
+<g fill="none" stroke="#8a9a8f" stroke-linejoin="round">
+<path d="M0 150 L60 70 L110 120 L170 40 L230 110 L300 30 L360 105 L420 50 L480 118 L540 20 L610 100 L660 35 L720 112 L790 45 L850 118 L910 55 L1000 130" stroke-width="2"/>
+<path d="M0 175 L60 100 L110 145 L170 72 L230 135 L300 62 L360 130 L420 80 L480 142 L540 52 L610 125 L660 66 L720 136 L790 76 L850 142 L910 86 L1000 155" stroke-opacity=".5"/>
+<path d="M0 198 L60 128 L110 168 L170 104 L230 158 L300 94 L360 154 L420 110 L480 164 L540 84 L610 148 L660 96 L720 158 L790 106 L850 164 L910 116 L1000 178" stroke-opacity=".25"/>
+</g>
+<path d="M170 40 L195 75 M300 30 L325 68 M540 20 L568 62 M660 35 L686 70 M790 45 L815 80" stroke="#d6e4da" stroke-width="2" fill="none"/>
+<path d="M120 270 C110 210 210 190 290 200 C370 190 450 215 452 270 C455 320 420 390 340 400 C270 410 200 395 175 360 C140 340 125 310 120 270Z" fill="url(#dots)" stroke="#8a9a8f" stroke-dasharray="5 5" stroke-width="1.5"/>
+<g fill="none" stroke="#8a9a8f" stroke-width="1.5"><circle cx="90" cy="240" r="13"/><circle cx="90" cy="240" r="6"/><circle cx="140" cy="230" r="11"/><circle cx="110" cy="300" r="14"/><circle cx="110" cy="300" r="7"/><circle cx="160" cy="292" r="10"/><circle cx="60" cy="275" r="9"/></g>
+<ellipse cx="590" cy="575" rx="150" ry="80" fill="url(#hatch)" stroke="#c8f02c" stroke-opacity=".35" stroke-dasharray="5 5"/>
+<ellipse cx="760" cy="505" rx="135" ry="80" fill="url(#reed)" stroke="#4fb6c2" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<g fill="none" stroke="#4fb6c2" stroke-opacity=".7"><ellipse cx="720" cy="490" rx="26" ry="9"/><ellipse cx="790" cy="530" rx="32" ry="10"/><ellipse cx="820" cy="475" rx="18" ry="7"/><ellipse cx="700" cy="540" rx="16" ry="6"/></g>
+<path d="M560 720 C640 690 700 690 770 676 C860 660 920 672 1000 652 L1000 720Z" fill="url(#wave)"/>
+<path d="M560 720 C640 690 700 690 770 676 C860 660 920 672 1000 652" fill="none" stroke="#4fb6c2" stroke-width="2"/>
+<path d="M650 450 C610 455 580 462 545 462 C480 465 420 505 360 540 C330 556 305 566 280 575 C210 600 120 620 40 640" fill="none" stroke="#4fb6c2" stroke-width="3" stroke-linecap="round"/>
+<rect width="90" height="720" fill="url(#gl)"/><rect x="910" width="90" height="720" fill="url(#gr)"/>
+<text class="mlab" x="26" y="470" transform="rotate(-90 26 470)" text-anchor="middle">THE GREY // UNMAPPED</text><text class="mlab" x="976" y="560" transform="rotate(90 976 560)" text-anchor="middle">THE GREY // UNMAPPED</text>
+<text class="mlab" x="880" y="706" text-anchor="middle">THE SEA</text><text class="mlab" x="830" y="200" text-anchor="middle">NORTHERN MOUNTAINS</text>
+<path d="M478 345 L505 262 L548 190" fill="none" stroke="#d6e4da" stroke-opacity=".7" stroke-width="2" stroke-dasharray="10 6"/><path d="M505 262 L320 290" fill="none" stroke="#d6e4da" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 6"/>
+`;
+let sel='Złotgard';
+function drawMap(){
+  let s=terrain;
+  for(const r of routes){const a=P[r[0]],b=P[r[1]];if(!r[3]){s+=`<line class="road" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="2"/>`;continue}
+    const f=r[4]||.5,mx=a.x+(b.x-a.x)*f,my=a.y+(b.y-a.y)*f,w=r[3].length*10+20;
+    s+=`<g class="rt"><title>${esc(r[0])} to ${esc(r[1])}: ${esc(r[3])} on foot</title><line class="hit" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><line class="route" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><g class="tt"><rect x="${mx-w/2}" y="${my-14}" width="${w}" height="26"/><text x="${mx}" y="${my+5}" text-anchor="middle">${esc(r[3])}</text></g></g>`}
+  for(const p of places){
+    if(p.k==='city'){s+=`<g class="pin city${p.n===sel?' on':''}" tabindex="0" role="button" aria-label="${esc(p.n)}" data-p="${esc(p.n)}"><ellipse class="ring2" cx="522" cy="408" rx="96" ry="74"/><text class="cname" x="416" y="446" text-anchor="end">${esc(p.n)}</text></g>`;continue}
+    const r=p.k==='dist'?6:p.k==='area'?0:p.k==='peak'?9:8;
+    const lab=p.k==='dist'?`<text class="sm" x="${p.x+(p.n==='Nordbrama'?-11:11)}" y="${p.y+(p.n==='Ryūhof'?-12:6)}" text-anchor="${p.n==='Nordbrama'?'end':'start'}">${esc(p.n)}</text>`:p.k==='area'?`<text class="area" x="${p.x}" y="${p.y+7}" text-anchor="middle">${esc(p.n)}</text>`:`<text x="${p.x}" y="${p.y+(p.n==='Himmelsschody'?-18:p.s?33:30)}" text-anchor="middle">${esc(p.n)}</text>${p.s?`<line class="ul" x1="${p.x-p.n.length*6.4}" y1="${p.y+39}" x2="${p.x+p.n.length*6.4}" y2="${p.y+39}"/>`:''}`;
+    s+=`<g class="pin${p.s?' st':''}${p.k==='dist'?' dist':''}${p.n===sel?' on':''}" tabindex="0" role="button" aria-label="${esc(p.n)}" data-p="${esc(p.n)}">${r?`<rect class="halo" x="${p.x-r-3}" y="${p.y-r-3}" width="${2*r+6}" height="${2*r+6}"/><rect class="sq" x="${p.x-r}" y="${p.y-r}" width="${2*r}" height="${2*r}"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${Math.max(2.2,r/2.6)}"/><rect x="${p.x-r-8}" y="${p.y-r-8}" width="${2*r+16}" height="${2*r+16}" fill="transparent"/>`:`<rect class="ab" x="${p.x-p.n.length*5.6-12}" y="${p.y-14}" width="${p.n.length*11.2+24}" height="28"/>`}${lab}</g>`;
+  }
+  svg.innerHTML=s;
+  const groups=[['Złotgard',places.filter(p=>p.k==='city'||p.k==='dist')],['Towns and sites',places.filter(p=>p.k==='town'||p.k==='peak')],['Roads and wilds',places.filter(p=>p.k==='area')]];
+  chips.innerHTML=groups.map(([t,g])=>`<div><p>${t}</p>${g.map(p=>`<button type="button" data-p="${esc(p.n)}" aria-pressed="${p.n===sel}">${esc(p.n)}</button>`).join('')}</div>`).join('');
+  const p=P[sel],sec=fsec(p.sec);
+  if(!sec){panel.innerHTML=`<h3>${esc(p.n)}</h3><p class="w">Opening the Floor One lorebook…</p>`;return}
+  const es=sec.e.filter(e=>!/Narrative Use$/.test(e.l));
+  const rt=routes.filter(r=>r[0]===p.n||r[1]===p.n).map(r=>sec&&floor().find(x=>x.n===31)?.e.find(e=>e.n===r[2])).filter(Boolean);
+  panel.innerHTML=`<p class="rd">Point of interest // ${esc({city:'Capital',dist:'City district',town:'Settlement',area:'Region',peak:'Landmark'}[p.k]||'Site')}</p><h3>${esc(p.n)}</h3><p class="kind">${esc(sec.d)}</p>${p.s?`<span class="badge">${esc(p.s)}</span>`:''}${picsFor(p.n).length?`<div class="figs">${figs(p.n)}</div>`:pic(p.n)}<ul>${es.slice(0,4).map(e=>`<li>${esc(e.x)}</li>`).join('')}</ul>${rt.length?`<p class="w"><b>Travel on foot</b></p><ul class="w">${rt.map(e=>`<li>${esc(e.x)}</li>`).join('')}</ul>`:''}${p.never?'<p class="w"><b>Deployment</b><br>The System never deploys a Wanderer here.</p>':''}<p><a href="#b1-e-${p.sec}" data-ref="b1-e-${p.sec}">Read all ${es.length} entries in Lorebook II</a></p>`;
+}
+const pick=e=>{const g=e.target.closest('[data-p]');if(!g)return;sel=g.dataset.p;drawMap()};
+svg.addEventListener('click',pick);chips.addEventListener('click',pick);
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);const f=svg.querySelector('.pin.on');f&&f.focus()}});
+panel.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(!a)return;e.preventDefault();openRef(a.dataset.ref)});
+drawMap();
+loaded.then(drawMap);
+
+/* pictures, gallery and secrets */
+const lb1=()=>books[0].secs||[],lb2=()=>books[1].secs||[];
+const sec1=n=>lb1().find(s=>s.n===n),sec2=n=>lb2().find(s=>s.n===n);
+const factionOf=n=>n<=15||n===35||n===36?'Charnel Legion':n<=19||n===37||n===38?'Adamantine Writ':n<=22||n===39?'Hierophant Circle':n<=26||n===40?'Insatiate Revel':n<=30||n===41||n===42?'Pale Knot':'Wanderers';
+const field=(c,k)=>(c.f.find(f=>f.k===k)||{}).v||'';
+const first=s=>(s.match(/^.*?\.(\s|$)/)||[s])[0].trim();
+/* who and where, with the words that name them in the lorebook */
+const people=[['King Wenzel Ryūhart',32,'Wenzel|the king\\b'],['Queen Jadwiga',33,'Jadwiga|the queen\\b'],['Crown Prince Konrad',34,'Konrad|crown prince'],['Princess Bożena',35,'Bożena|the princess'],['Chancellor Siegmar Wolkenrath',36,'Siegmar|chancellor'],['Captain Ludmiła Strzelecka',37,'Ludmiła|the captain'],['Primate Augustyn Kalt',38,'Primate|Augustyn'],['Dobromir Eisengrau',39,'Dobromir|the steward'],['Marshal Ottokar Brandwacht',40,'Ottokar|the Marshal'],['Lady Agnieszka Kornfeld',41,'Agnieszka'],['Guildmaster Jin Mostowy',42,'\\bJin\\b|Guildmaster'],['Kalina Morska',43,'Kalina'],['Abbess Yue',44,'\\bYue\\b|the abbess'],['Brother Haru',45,'Haru'],['Old Jarosz',46,'Jarosz'],['Bolek Szwarc',47,'Bolek'],['Gertrud Pyzik',48,'Gertrud'],['Ren the Pigeon',49,'\\bRen\\b']].map(([n,s,r])=>({n,s,r:new RegExp(r,'i')}));
+const where=[['Złotgard','Złotgard|the capital'],['Ryūhof','Ryūhof|the palace'],['Hohenwola','Hohenwola|cathedral|chancellery'],['Targ Ring','Targ Ring|Three Carp|market'],['Rzeczhafen','Rzeczhafen|docks|dockhands'],['Nordbrama','Nordbrama'],['Wartzhai','Wartzhai|northern|the north'],['Kłosheim','Kłosheim|granar'],['Mostfurt','Mostfurt|Bridge Guild'],['Soljima','Soljima'],['Królweg','Królweg'],['Aschenlas','Aschenlas'],['Kurhanberg','Kurhanberg|barrow'],['Zatō-ji','Zatō-ji|abbey|archive'],['Błotmoor','Błotmoor']].map(([n,r])=>({n,r:new RegExp(r,'i')}));
+const textOf=s=>s?[s.t,s.d,...s.e.map(e=>e.x)].join(' '):'';
+const tied=t=>({p:people.filter(x=>x.r.test(t)).map(x=>x.n),w:where.filter(x=>x.r.test(t)).map(x=>x.n)});
+
+/* gallery */
+const gq=$('gq'),gchips=$('gchips'),grid=$('grid'),grid2=$('grid2'),morehead=$('morehead');
+let gal=[],gkind='all';
+function buildGallery(){
+  gal=[];
+  for(const s of lb1()){
+    if(s.char){const c=s.char,cl=/climber/i.test(field(c,'Title'))||s.n>=35;const ttl=field(c,'Title');
+      gal.push({k:cl?'climbers':'figures',name:c.name,sub:cl?c.role:(ttl&&!/^None/.test(ttl)?ttl:c.role),tags:[factionOf(s.n),c.age&&/^\d+$/.test(c.age)?c.age+' years old':c.age?'Age '+c.age.toLowerCase():''],sum:first(field(c,'Background')),ref:`e-${s.n}`});}
+  }
+  const oc=sec1(43);if(oc)for(const e of oc.e){const m=e.x.match(/climbs with the (.+)\.$/);if(!m)continue;gal.push({k:'climbers',name:e.l,sub:e.x.replace(/^.*? is an? /,'').replace(/ who climbs.*$/,''),tags:[m[1].replace(/^the /,'')],sum:'',ref:`e-${e.n.replace('.','-')}`})}
+  for(const p of people){const s=sec2(p.s);if(!s)continue;const lv=s.e.map(e=>e.x.match(/stands? at level (\d+)/)).find(Boolean);const w=where.find(x=>x.r.test(textOf(s).replace(/Szerenmark's [^.]*\./,'')));
+    gal.push({k:'natives',name:p.n,sub:first(s.d.replace(/^.*? is /,'').replace(/^./,c=>c.toUpperCase())),tags:[lv?'Level '+lv[1]:'',w?w.n:''],sum:(s.e.find(e=>/Personality$/.test(e.l))||{}).x||'',ref:`b1-e-${s.n}`,who:p.n})}
+  const tr=sec2(120);if(tr){gal.push({k:'natives',name:'Sir Tadeusz Rydz',sub:'Palace guard knight fighting in the Harvest Tourney',tags:['Harvest Tourney','Ryūhof'],sum:'Sent by Captain Ludmiła Strzelecka to fight in the tourney, and one of the crowd\'s favorites.',ref:'b1-e-120'});gal.push({k:'natives',name:'Ulrich Kessel',sub:'Marshal Ottokar\'s champion in the Harvest Tourney',tags:['Harvest Tourney','Wartzhai'],sum:'Entered in the tourney by Marshal Ottokar Brandwacht, and one of the crowd\'s favorites.',ref:'b1-e-120'})}
+  for(const s of lb2())if(s.n>=68&&s.n<=101){const dg=(s.e.find(e=>/Danger$/.test(e.l))||{}).x||'',lv=dg.match(/level (\d+)/),host=/attacks? on sight|(is|are) hostile/.test(dg)?'Hostile':/not hostile/.test(dg)?'Not hostile':'';const hb=(s.e.find(e=>/Habitat$/.test(e.l))||{}).x||'';
+    gal.push({k:'beasts',name:s.t.replace(/^The /,''),sub:s.d.replace(/^.*? (is|are) (an? |the )?/,'').replace(/^./,c=>c.toUpperCase()),tags:[lv?'Level '+lv[1]:'',host],sum:hb,ref:`b1-e-${s.n}`,pn:s.t})}
+  drawGallery();buildGods();
+}
+const kinds=[['all','Everyone'],['figures','Faction figures'],['climbers','Climbers'],['natives','People of Szerenmark'],['beasts','Beasts and monsters']];
+function drawGallery(){
+  const lq=gq.value.trim().toLowerCase();
+  gchips.innerHTML=kinds.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===gkind}">${t} <span>${k==='all'?gal.length:gal.filter(g=>g.k===k).length}</span></button>`).join('');
+  const list=gal.filter(g=>(gkind==='all'||g.k===gkind)&&(!lq||has([g.name,g.sub,...g.tags,g.sum].join(' '),lq)));
+  if(!gal.length){grid.innerHTML='<p class="count">Opening the lorebooks…</p>';return}
+  const big=list.filter(g=>picsFor(g.pn||g.name).length),small=list.filter(g=>!picsFor(g.pn||g.name).length);
+  const tg=g=>`<p class="tags">${g.tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`;
+  grid.innerHTML=big.map(g=>{const n=g.who?leadsFor(g.who).length:0;return `<article class="card">${pic(g.pn||g.name)}<div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a>${n?`<button type="button" class="lk" data-who="${esc(g.who)}">Tied to ${n} ${n===1?'secret':'secrets'}</button>`:''}</p></div></article>`}).join('')||(small.length?'':'<p>No one matches that search.</p>');
+  grid2.innerHTML=small.map(g=>`<article class="card mini"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`).join('');
+  const ks=new Set(small.map(g=>g.k));morehead.hidden=!small.length||!big.length;
+  morehead.textContent=ks.size>1?'Other climbers and common beasts':ks.has('beasts')?'Common beasts and monsters':'Other climbers';
+}
+gchips.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){gkind=b.dataset.k;drawGallery()}});
+gq.addEventListener('input',drawGallery);
+function buildGods(){
+  const cards=[];
+  for(const s of lb1())if(s.n>=47&&s.n<=70){const dom=(s.e.find(e=>/Domain$/.test(e.l))||{}).x||'';const rz=(dom.match(/raises (\w+)/)||[])[1];const ln=(s.d.match(/leans toward (?:the )?([^,.]+)/)||[])[1];
+    cards.push({v:s.n>=67,name:s.t,sub:s.d.replace(/^.*? is (an? |the )?/,'').replace(/,? and (he|she|they|it) leans? toward.*$/,'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase()),tags:[rz?'Raises '+rz:'',ln?'Leans toward the '+ln:''],sum:(s.e.find(e=>/Voice$/.test(e.l))||{}).x||'',ref:`e-${s.n}`})}
+  const html=g=>`<article class="card god${g.v?' void':''}"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="tags">${g.tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</p>${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`;
+  $('ggrid').innerHTML=cards.filter(g=>!g.v).map(html).join('');$('vgrid').innerHTML=cards.filter(g=>g.v).map(html).join('');
+}
+$('gods').addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
+grid2.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
+grid.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref);return}const w=e.target.closest('[data-who]');if(w){sf.value=w.dataset.who;drawSecrets();$('secrets').scrollIntoView({block:'start'})}});
+
+/* secrets */
+const sgrid=$('sgrid'),sf=$('sf');
+let pairs=[];const open=new Set();
+function buildSecrets(){
+  pairs=lb2().filter(s=>s.spoil==='secret').map(s=>{const l=lb2().find(x=>x.spoil==='lead'&&new RegExp(`\\(see ${s.n}\\.0\\)`).test(x.d));const lt=l?textOf(l):'',st=textOf(s);return{s,l,lt:tied(lt),st:tied(st+' '+lt)}});
+  const ps=[...new Set(pairs.flatMap(p=>p.lt.p))],ws=[...new Set(pairs.flatMap(p=>p.lt.w))];
+  sf.innerHTML='<option value="">All characters and places</option><optgroup label="Characters">'+people.filter(p=>ps.includes(p.n)).map(p=>`<option>${esc(p.n)}</option>`).join('')+'</optgroup><optgroup label="Places">'+where.filter(w=>ws.includes(w.n)).map(w=>`<option>${esc(w.n)}</option>`).join('')+'</optgroup>';
+  drawSecrets();
+}
+const leadsFor=n=>pairs.filter(p=>p.lt.p.includes(n)||p.lt.w.includes(n)||(open.has('s'+p.s.n)&&(p.st.p.includes(n)||p.st.w.includes(n))));
+function drawSecrets(){
+  if(!pairs.length){sgrid.innerHTML='<p class="count">Opening the Floor One lorebook…</p>';return}
+  const f=sf.value,list=f?leadsFor(f):pairs;
+  sgrid.innerHTML=list.map((p,i)=>{const lo=open.has('l'+p.s.n),so=open.has('s'+p.s.n),t=so?p.st:p.lt;
+    const chips=[...t.p.map(n=>`<button type="button" class="tie" data-tie="${esc(n)}">${esc(n)}</button>`),...t.w.map(n=>`<button type="button" class="tie pl" data-place="${esc(n)}">${esc(n)}</button>`)].join('');
+    return `<article class="sc${so?' open':''}" id="sx-${p.s.n}"><p class="no">Lead ${pairs.indexOf(p)+1} of ${pairs.length}</p><h3>${esc(p.l?p.l.t:'A lead')}</h3><p class="ties">${chips}</p>
+    ${lo?`<div class="lead">${p.l.e.filter(e=>!/Narrative Use$/.test(e.l)).map(e=>`<p><b>${esc(e.l.split(' ').pop())}</b> ${fmt(e.x,'','b1-')}</p>`).join('')}</div>`:`<button type="button" class="reveal" data-open="l${p.s.n}">Show the clues</button>`}
+    ${so?`<div class="secret"><p class="h">${esc(p.s.t)}: ${fmt(p.s.d,'','b1-')}</p>${p.s.e.filter(e=>!/Narrative Use$|Cues$|Tag$/.test(e.l)).map(e=>`<p>${fmt(e.x,'','b1-')}</p>`).join('')}<p><a href="#b1-e-${p.s.n}" data-ref="b1-e-${p.s.n}" data-full="1">Full entry, section ${p.s.n}</a></p></div>`:`<button type="button" class="reveal sx" data-open="s${p.s.n}">Reveal the secret</button>`}</article>`}).join('')||'<p>No sealed secrets are tied to that yet.</p>';
+}
+sf.addEventListener('change',drawSecrets);
+sgrid.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){open.add(o.dataset.open);if(o.dataset.open[0]==='s'){const n=+o.dataset.open.slice(1),pr=pairs.find(p=>p.s.n===n);open.add('l'+n);fullSecret.add(n);if(pr&&pr.l)fullSecret.add(pr.l.n);drawLore()}const id=o.closest('article').id;drawSecrets();drawGallery();document.getElementById(id)?.scrollIntoView({block:'nearest'});return}
+  const t=e.target.closest('[data-tie]');if(t){gkind='natives';gq.value=t.dataset.tie;drawGallery();$('people').scrollIntoView({block:'start'});return}
+  const pl=e.target.closest('[data-place]');if(pl&&P[pl.dataset.place]){sel=pl.dataset.place;drawMap();$('map').scrollIntoView({block:'start'});return}
+  const a=e.target.closest('[data-ref]');if(a){e.preventDefault();const n=+a.dataset.ref.match(/e-(\d+)/)[1];openRef(a.dataset.ref)}
+});
+function goSecret(n){const s=sec2(n),t=s&&s.spoil==='lead'?(pairs.find(p=>p.l===s)||{}).s:s;if(!t)return;sf.value='';drawSecrets();const el=document.getElementById('sx-'+t.n);if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+loaded.then(()=>fetch('data/pictures.json').then(r=>r.ok?r.json():[]).catch(()=>[])).then(m=>{pics=Array.isArray(m)?m.filter(p=>p&&typeof p.src==='string'&&/^pictures\/[a-z0-9-]+\.(webp|jpg|png)$/.test(p.src)&&Array.isArray(p.tags)):[];drawLore();buildSecrets();buildGallery();drawMap()});
+
+const lb=$('lightbox');
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z&&!lb.contains(z)){lb.querySelector('img').src=z.dataset.zoom;lb.querySelector('img').alt=z.dataset.cap;lb.querySelector('p').textContent=z.dataset.cap;lb.hidden=false;lb.querySelector('button').focus();return}if(!lb.hidden&&(e.target===lb||e.target.closest('#lbx')))lb.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lb.hidden=true});
+{const tt=$('totop');const upd=()=>tt.classList.toggle('show',window.scrollY>window.innerHeight*.8);addEventListener('scroll',upd,{passive:true});upd();
+tt.addEventListener('click',()=>{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:m?'auto':'smooth'});const n=document.querySelector('nav a');n&&n.focus({preventScroll:true})})}
+$('faqs').innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
