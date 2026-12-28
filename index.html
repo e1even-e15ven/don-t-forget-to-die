@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Don't Forget to Die companion</title>
+<title>Don&#39;t Forget to Die companion</title>
 <meta name="claude:search" content="A companion website for a tower-fantasy story universe, styled as the System console the gods watch the climb through. Visitors browse and search lorebook entries, click points of interest on a schematic first-floor map, read character and god files, reveal sealed secrets, and read an FAQ. Near-black with grid lines, monospace readouts, and one acid-green accent, under a wireframe tower watched by eyes. Like a game wiki, fan codex, or world guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,36 +306,61 @@ summary{font-size:17px}summary::before{content:">";color:var(--acid)}details[ope
 footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--soft)}
 footer b{text-transform:uppercase;font-size:18px;color:var(--ink)}
 #lightbox{background:#030505f2}#lbx{border-width:1px;color:var(--ink)}
+/* season branding */
+.pre{font:400 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
+.catch{font:700 15px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:-8px 0 22px}
+.promo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.promo h2{margin-bottom:14px}.promo p:not(.pre):not(.catch){max-width:40em;margin:0 0 12px}
+.promo .punch{font:700 20px var(--mono);text-transform:uppercase;color:var(--acid)}
+.slogans{position:sticky;top:76px;background:#070b0b;border:1px solid var(--line);border-top:2px solid var(--acid);padding:20px}
+.slogans .big{font:700 clamp(20px,2.2vw,26px)/1.15 var(--mono);text-transform:uppercase;color:var(--acid);margin:0 0 18px}
+.slogans dl{margin:0;display:grid;gap:4px}.slogans dt{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin-top:10px}.slogans dd{margin:0;font-weight:600}
+.lede.live{font:700 clamp(22px,2.6vw,30px)/1.15 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--acid)}
+.lede.live{animation:liveflash 1.6s steps(1) infinite}
+.lede.live::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--red);margin-right:.45em;vertical-align:.12em;box-shadow:0 0 10px var(--red)}
+@keyframes liveflash{0%,60%{opacity:1}61%,100%{opacity:.35}}
+.cursel{margin:0 0 28px;border:1px solid var(--line);border-left:3px solid var(--acid);padding:14px 16px;max-width:34em;background:#050808}
+.cursel .pre{margin-bottom:8px}
+.cursel dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
+.cursel dt{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--soft);padding-top:3px}
+.cursel dd{margin:0;font:700 15px var(--mono);color:var(--acid)}
+.glt{display:inline-block;position:relative}.glt.on{color:var(--red);animation:jit .35s steps(1);text-shadow:-2px 0 #4fb6c2,2px 0 #c8f02c}
+tspan.glt.on{fill:var(--red)}
+.slogans .hash{font-family:var(--mono);color:var(--acid)}
+.slogans .orig{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font:400 13px var(--mono);color:var(--soft)}
+.legal{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px;max-width:78ch}.legal p{font-size:12px;margin:0 0 6px}.legal .lt{text-transform:uppercase;letter-spacing:.14em;color:var(--ink)}
 /* tower */
 .scan{animation:scan 6s linear infinite}
 @keyframes scan{from{transform:translateY(0)}to{transform:translateY(600px)}}
-@media(max-width:860px){.hero .wrap,#lore .grid,#map .grid,#faq .grid{grid-template-columns:minmax(0,1fr)}.side,.panel{position:static}.idx{display:none}select{display:block}.char dl{grid-template-columns:minmax(0,1fr)}.char dd{margin-bottom:6px}.tower{max-height:56vh}}
+@media(max-width:860px){.slogans{position:static}.promo,.hero .wrap,#lore .grid,#map .grid,#faq .grid{grid-template-columns:minmax(0,1fr)}.side,.panel{position:static}.idx{display:none}select{display:block}.char dl{grid-template-columns:minmax(0,1fr)}.char dd{margin-bottom:6px}.tower{max-height:56vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Site"><div class="wrap"><b>Don't Forget to Die!™</b><a href="#lore">Lorebooks</a><a href="#people">Characters</a><a href="#gods">Gods</a><a href="#map">Map</a><a href="#secrets">Secrets</a><a href="#faq">FAQ</a></div></nav>
+<nav aria-label="Site"><div class="wrap"><b>Don't Forget to Die!™</b><a href="#season">Season 1034</a><a href="#map">Map</a><a href="#people">Characters</a><a href="#gods">Gods</a><a href="#lore">Lorebooks</a><a href="#secrets">Secrets</a><a href="#faq">FAQ</a></div></nav>
 
 <header class="hero band">
 <div class="wrap">
 <div>
+<p class="pre">Ascension Labs proudly presents</p>
 <h1>Don't Forget to Die!<sup>™</sup></h1>
-<p class="by">By Ascension Labs</p>
-<p class="lede">Ordinary people are taken from Earth and set down in a tower made of whole worlds. A cold, formal System runs it. Gods watch it as their favourite show, and back the climbers who amuse them.</p>
+<p class="by">Season 1034 // Ultimate Betrayal</p>
+<p class="catch">Trust Nobody. Watch Everybody.</p>
+<p class="lede live">Season streaming now!</p>
 <ul class="facts">
-<li><strong>99,999</strong>floors</li>
-<li><strong>40</strong>climbers per floor</li>
-<li><strong>7</strong>days per floor</li>
-<li><strong>5</strong>factions</li>
-<li><strong>20</strong>gods</li>
-<li><strong>01</strong>current floor: Szerenmark</li>
+<li><strong>99</strong>floors</li>
+<li><strong aria-label="3,999,960">3,999,96<span class="glt" aria-hidden="true">0</span></strong>climbers</li>
+<li><strong>300</strong>participating worlds</li>
+<li><strong>2,100</strong>sponsoring gods</li>
+<li><strong>4.137682915E15</strong>current viewers</li>
 </ul>
-<div class="cta"><a class="btn p" href="#lore">Read the lorebooks</a><a class="btn" href="#map">Open the map</a></div>
-<p class="sys"><span>SYSTEM NOTICE</span><br>Lorebooks I and II are now available to climbers. Floor One secrets remain sealed until requested. Thank you for your compliance.</p>
+<div class="cursel"><p class="pre">Your current selection</p><dl><dt>Floor</dt><dd>01-00426 "Szerenmark"</dd><dt>Remaining Climbers</dt><dd aria-label="40">4<span class="glt" aria-hidden="true">0</span></dd><dt>Planet</dt><dd>Earth</dd><dt>Sponsoring Gods</dt><dd>20</dd></dl></div>
+<div class="cta"><a class="btn p" href="#season">Watch Season 1034</a><a class="btn" href="#lore">Read the lorebooks</a><a class="btn" href="#map">Open the map</a></div>
+<p class="sys"><span>SYSTEM NOTICE</span><br>Lorebooks I and II are now available to viewers. Floor One secrets remain sealed until requested. Thank you for your compliance.</p>
 </div>
 
-<svg class="tower" viewBox="0 0 600 680" role="img" aria-label="A ten-floor wireframe tower drawn in green lines on a dark grid, watched by five eyes. Floor 01-00426, Szerenmark, is lit. Viewers 4.137682915E15, sponsors 20, climbers 3,999,961 remaining.">
+<svg class="tower" viewBox="0 0 600 680" role="img" aria-label="A ten-floor wireframe tower drawn in green lines on a dark grid, watched by five eyes. Floor 01-00426, Szerenmark, is lit. Current viewers 4.08425206E10, sponsoring gods 20, climbers 40 remaining.">
 <defs>
 <pattern id="hg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c8f02c" stroke-opacity=".07"/></pattern>
 <clipPath id="tw"><path d="M215 680 C230 470 255 250 278 70 L322 70 C345 250 370 470 385 680Z"/></clipPath>
@@ -383,32 +408,63 @@ footer b{text-transform:uppercase;font-size:18px;color:var(--ink)}
 </g>
 <path d="M404 362 H594 M499 362 V655 H386" fill="none" stroke="#c8f02c" stroke-width="2"/><rect x="495" y="358" width="8" height="8" fill="#030505" stroke="#c8f02c" stroke-width="2"/><rect x="495" y="651" width="8" height="8" fill="#030505" stroke="#c8f02c" stroke-width="2"/><circle cx="386" cy="655" r="3.5" fill="#c8f02c"/>
 <g font-family="Space Mono, ui-monospace, monospace" fill="#c8f02c">
-<path d="M12 299 V513 M12 299 H20 M12 513 H20" stroke="#c8f02c" stroke-opacity=".5" fill="none"/>
-<text x="24" y="323" font-size="13.9" letter-spacing="2">VIEWERS</text>
-<text x="22" y="352" font-size="25.3" font-weight="700">4.137682915E15</text>
-<text x="24" y="387" font-size="13.9" letter-spacing="2">SPONSORS</text>
+<path d="M12 299 V491 M12 299 H20 M12 491 H20" stroke="#c8f02c" stroke-opacity=".5" fill="none"/>
+<text x="24" y="323" font-size="13.9" letter-spacing="2">CURRENT VIEWERS</text>
+<text x="22" y="352" font-size="25.3" font-weight="700">4.08425206E10</text>
+<text x="24" y="387" font-size="13.9" letter-spacing="2">SPONSORING GODS</text>
 <text x="22" y="417" font-size="25.3" font-weight="700">20</text>
-<text x="24" y="452" font-size="13.9" letter-spacing="2">CLIMBERS</text>
-<text x="22" y="481" font-size="25.3" font-weight="700">3,999,961</text>
-<text x="24" y="503" font-size="13.9" letter-spacing="2">REMAINING</text>
+<text x="24" y="452" font-size="13.9" letter-spacing="2">REMAINING CLIMBERS</text>
+<text x="22" y="481" font-size="25.3" font-weight="700">4<tspan class="glt">0</tspan></text>
 </g>
 </svg>
 </div>
 </header>
 
-<section id="lore" class="band">
+<section id="season" class="band">
+<div class="wrap">
+<div class="promo">
+<div>
+<p class="pre">Now broadcasting</p>
+<h2>Season 1034: Ultimate Betrayal</h2>
+<p class="catch">Trust Nobody. Watch Everybody.</p>
+<p>For 1,033 spectacular seasons, we've brought you unforgettable adventures, extraordinary mortals, breathtaking victories, and some of the finest tragedies in divine broadcasting history.</p>
+<p>This season, we're putting loyalty to the ultimate test!</p>
+<p>Four million ordinary souls. Five competing factions. Hundreds of registered Divine Sponsors. Countless opportunities to disappoint one another.</p>
+<p>Watch strangers become friends, friends become lovers, lovers become enemies, and enemies become surprisingly convenient allies.</p>
+<p>Discover incredible worlds, witness spectacular feats of magic, and follow the rise of extraordinary mortal talent as our climbers navigate the most dangerous obstacle of all:</p>
+<p class="punch">Other people.</p>
+<p>Will they honor their promises when everything is on the line? Will they stand beside their companions when the Gods offer something better? Will yesterday's sworn brother become tomorrow's highest-rated elimination?</p>
+<p>We certainly hope so!</p>
+<p>With exclusive GODCAST™ programming, live alliance tracking, divine sponsorship coverage, betrayal predictions, and our all-new Betrayal Board™, Season 1034 brings you closer than ever to the relationships that make the Tower such an extraordinary entertainment experience.</p>
+<p>Make friends. Pick favorites. Take sides.</p>
+<p>And remember: just because they would die for each other doesn't mean they won't kill each other!</p>
+</div>
+<aside class="slogans" aria-label="Season 1034 slogans">
+<p class="big">Trust Is Temporary. Glory Is Forever.</p>
+<dl>
+<dt>For spectators</dt><dd>Keep Your Friends Close. Keep Watching.</dd>
+<dt>For sponsors</dt><dd>Loyalty Has Its Price.</dd>
+<dt>Join the conversation</dt><dd class="hash">#UltimateBetrayal</dd>
+</dl>
+<p class="orig">Don't Forget to Die!™<br><i>An Ascension Labs Original Series.</i></p>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="map" class="band">
 <div class="wrap">
 <div class="head">
-<div><h2>Lorebooks</h2><p>Browse by book and section, or search every entry at once.</p></div>
-<p class="note">Cross-references like (see 9.4) are links. The gods' true names and the floor's secrets stay hidden until you choose to reveal them.</p>
+<div><h2>Floor 1: Szerenmark</h2><p>A late-medieval kingdom in the last week of harvest, a few days from naming its next king. Every faction wants the crown. Tap a place to see what's known about it.</p></div>
+<p class="note">Drawn from the Floor One lorebook's places and travel times on foot. Not to scale.</p>
 </div>
 <div class="grid">
-<aside class="side">
-<div><label for="q">Search all entries</label><input id="q" type="search" placeholder="Try Revel, crown, or Wartzhai" autocomplete="off"></div>
-<div class="tabs" id="tabs"></div>
-<div><label for="jump">Sections</label><select id="jump"></select><div class="idx" id="idx"></div></div>
-</aside>
-<div class="book" id="book"></div>
+<div>
+<div class="mapbox scroll"><svg id="mapsvg" viewBox="0 0 1000 720" role="group" aria-label="Schematic map of Floor 1"></svg></div>
+<p class="legend"><span><i class="lg pl"></i>Place</span><span><i class="lg sel"></i>Selected</span><span><i class="lg zl"></i>Złotgard and its districts</span><span><i class="lg tm"></i>Travel time on foot</span><span><u>Underlined</u> Faction arrival point</span></p>
+<div class="chips" id="chips"></div>
+</div>
+<div class="panel" id="panel" aria-live="polite"></div>
 </div>
 </div>
 </section>
@@ -423,6 +479,8 @@ footer b{text-transform:uppercase;font-size:18px;color:var(--ink)}
 <div class="grid" id="grid"></div>
 <h3 class="more" id="morehead" hidden></h3>
 <div class="grid mini" id="grid2"></div>
+<h3 class="more" id="morehead2" hidden></h3>
+<div class="grid mini" id="grid3"></div>
 </div>
 </section>
 
@@ -441,19 +499,19 @@ footer b{text-transform:uppercase;font-size:18px;color:var(--ink)}
 </div>
 </section>
 
-<section id="map" class="band">
+<section id="lore" class="band">
 <div class="wrap">
 <div class="head">
-<div><h2>Floor 1: Szerenmark</h2><p>A late-medieval kingdom in the last week of harvest, a few days from naming its next king. Every faction wants the crown. Tap a place to see what's known about it.</p></div>
-<p class="note">Drawn from the Floor One lorebook's places and travel times on foot. Not to scale.</p>
+<div><h2>Lorebooks</h2><p>Browse by book and section, or search every entry at once.</p></div>
+<p class="note">Cross-references like (see 9.4) are links. The gods' true names and the floor's secrets stay hidden until you choose to reveal them.</p>
 </div>
 <div class="grid">
-<div>
-<div class="mapbox scroll"><svg id="mapsvg" viewBox="0 0 1000 720" role="group" aria-label="Schematic map of Floor 1"></svg></div>
-<p class="legend"><span><i class="lg pl"></i>Place</span><span><i class="lg sel"></i>Selected</span><span><i class="lg zl"></i>Złotgard and its districts</span><span><i class="lg tm"></i>Travel time on foot</span><span><u>Underlined</u> Faction arrival point</span></p>
-<div class="chips" id="chips"></div>
-</div>
-<div class="panel" id="panel" aria-live="polite"></div>
+<aside class="side">
+<div><label for="q">Search all entries</label><input id="q" type="search" placeholder="Try Revel, crown, or Wartzhai" autocomplete="off"></div>
+<div class="tabs" id="tabs"></div>
+<div><label for="jump">Sections</label><select id="jump"></select><div class="idx" id="idx"></div></div>
+</aside>
+<div class="book" id="book"></div>
 </div>
 </div>
 </section>
@@ -483,8 +541,9 @@ footer b{text-transform:uppercase;font-size:18px;color:var(--ink)}
 
 <footer class="band">
 <div class="wrap">
-<div><b>Don't Forget to Die!™</b><p>By Ascension Labs</p></div>
+<div><b>Don't Forget to Die!™</b><p>Season 1034: Ultimate Betrayal · #UltimateBetrayal</p><p><i>An Ascension Labs Original Series.</i></p></div>
 <p>A working draft.</p>
+<div class="legal"><p class="lt">Viewer notice</p><p>Ascension Labs encourages meaningful emotional investment in featured climbers. Continued availability of individual climbers, relationships, alliances, and preferred narrative outcomes cannot be guaranteed.</p><p>Participant mortality does not constitute grounds for subscription cancellation. Alternative climber recommendations will be provided where available.</p><p>Trust Is Temporary. Glory Is Forever. All lives reserved.</p></div>
 </div>
 </footer>
 
@@ -677,7 +736,7 @@ const textOf=s=>s?[s.t,s.d,...s.e.map(e=>e.x)].join(' '):'';
 const tied=t=>({p:people.filter(x=>x.r.test(t)).map(x=>x.n),w:where.filter(x=>x.r.test(t)).map(x=>x.n)});
 
 /* gallery */
-const gq=$('gq'),gchips=$('gchips'),grid=$('grid'),grid2=$('grid2'),morehead=$('morehead');
+const gq=$('gq'),gchips=$('gchips'),grid=$('grid'),grid2=$('grid2'),morehead=$('morehead'),grid3=$('grid3'),morehead2=$('morehead2');
 let gal=[],gkind='all';
 function buildGallery(){
   gal=[];
@@ -702,9 +761,14 @@ function drawGallery(){
   const big=list.filter(g=>picsFor(g.pn||g.name).length),small=list.filter(g=>!picsFor(g.pn||g.name).length);
   const tg=g=>`<p class="tags">${g.tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`;
   grid.innerHTML=big.map(g=>{const n=g.who?leadsFor(g.who).length:0;return `<article class="card">${pic(g.pn||g.name)}<div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a>${n?`<button type="button" class="lk" data-who="${esc(g.who)}">Tied to ${n} ${n===1?'secret':'secrets'}</button>`:''}</p></div></article>`}).join('')||(small.length?'':'<p>No one matches that search.</p>');
-  grid2.innerHTML=small.map(g=>`<article class="card mini"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`).join('');
-  const ks=new Set(small.map(g=>g.k));morehead.hidden=!small.length||!big.length;
-  morehead.textContent=ks.size>1?'Other climbers and common beasts':ks.has('beasts')?'Common beasts and monsters':'Other climbers';
+  const mini=g=>`<article class="card mini"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`;
+  const lvl=g=>{const t=g.tags.find(t=>/^Level \d+/.test(t||''));return t?+t.slice(6):1e9};
+  const sur=n=>n.trim().split(/\s+/).pop();
+  const others=small.filter(g=>g.k!=='beasts').sort((a,b)=>sur(a.name).localeCompare(sur(b.name))||a.name.localeCompare(b.name)),beasts=small.filter(g=>g.k==='beasts').sort((a,b)=>lvl(a)-lvl(b)||a.name.localeCompare(b.name));
+  grid2.innerHTML=others.map(mini).join('');grid3.innerHTML=beasts.map(mini).join('');
+  morehead.hidden=!others.length||!(big.length||beasts.length);morehead2.hidden=!beasts.length||!(big.length||others.length);
+  morehead.textContent=others.every(g=>g.k==='climbers')?'Other climbers':'Others';
+  morehead2.textContent='Common beasts and monsters';
 }
 gchips.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){gkind=b.dataset.k;drawGallery()}});
 gq.addEventListener('input',drawGallery);
@@ -716,7 +780,7 @@ function buildGods(){
   $('ggrid').innerHTML=cards.filter(g=>!g.v).map(html).join('');$('vgrid').innerHTML=cards.filter(g=>g.v).map(html).join('');
 }
 $('gods').addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
-grid2.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
+for(const gx of[grid2,grid3])gx.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref);return}const w=e.target.closest('[data-who]');if(w){sf.value=w.dataset.who;drawSecrets();$('secrets').scrollIntoView({block:'start'})}});
 
 /* secrets */
@@ -753,6 +817,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lb.hidden=true});
 {const tt=$('totop');const upd=()=>tt.classList.toggle('show',window.scrollY>window.innerHeight*.8);addEventListener('scroll',upd,{passive:true});upd();
 tt.addEventListener('click',()=>{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:m?'auto':'smooth'});const n=document.querySelector('nav a');n&&n.focus({preventScroll:true})})}
+{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.glt').forEach((g,i)=>setTimeout(()=>setInterval(()=>{g.textContent='1';g.classList.add('on');setTimeout(()=>{g.textContent='0';g.classList.remove('on')},380)},3000),i*1100))}
 $('faqs').innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 }
 </script>
