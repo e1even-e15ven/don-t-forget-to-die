@@ -338,11 +338,121 @@ tspan.glt.on{fill:var(--red)}
 @keyframes scan{from{transform:translateY(0)}to{transform:translateY(600px)}}
 @media(max-width:860px){.slogans{position:static}.promo,.hero .wrap,#lore .grid,#map .grid,#faq .grid{grid-template-columns:minmax(0,1fr)}.side,.panel{position:static}.idx{display:none}select{display:block}.char dl{grid-template-columns:minmax(0,1fr)}.char dd{margin-bottom:6px}.tower{max-height:56vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* GODCAST brand, feed labels, boons, gallery groups, viewer FAQ */
+:root{--gc:#b48cff}
+.gc{color:var(--gc);font-family:var(--mono);font-weight:700;letter-spacing:.02em;text-shadow:0 0 14px #b48cff55;white-space:nowrap}
+.pic.has::before,.feed::before{content:none}
+.fl{position:absolute;z-index:1;top:8px;left:8px;display:grid;grid-template-columns:auto auto;column-gap:.6em;justify-items:start;font:400 11px/1.35 var(--mono);letter-spacing:.12em;color:#c8f02c;background:#030505c7;padding:4px 8px;pointer-events:none;text-transform:uppercase}
+.fl i{font-style:normal;grid-row:1}.fl b{color:var(--gc);font-weight:700;grid-column:2}.fl span{grid-column:2}
+.gsub{margin-top:-10px}
+.gsub button{font-size:12px}
+.gtop{margin:40px 0 4px;font-size:22px;text-transform:uppercase;letter-spacing:.04em;color:var(--acid)}
+.gtop:first-child{margin-top:6px}
+#gal .more:first-child{margin-top:6px}
+.more span{opacity:.6;margin-left:6px}
+#gal .grid+.grid.mini{margin-top:14px}
+.card.mini .pic.thumb{aspect-ratio:16/9;border-bottom:1px solid var(--line)}
+.gb{margin:4px 0 0;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.gb ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gb li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.tier{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--soft);min-width:74px;flex:none}
+.bn{font:700 15px var(--mono);color:var(--acid);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:#c8f02c55;text-underline-offset:4px}
+.bn:hover{text-decoration-color:currentColor}
+.dly{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #ffb54788;color:#ffb547;padding:0 5px;margin-left:6px;vertical-align:2px}
+.gcur{margin:0;font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:baseline}
+.gcur span:last-child b{color:var(--red);font-family:var(--mono)}
+.god.void .bn{color:var(--red);text-decoration-color:#ff5a4e66}
+.ladder{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:tier}
+.ladder li{border:1px solid var(--line);border-top:2px solid var(--acid);background:#0a1010e6;padding:16px 18px;display:grid;gap:6px}
+.ladder li:nth-child(2){border-top-width:4px}.ladder li:nth-child(3){border-top-width:6px;box-shadow:0 0 30px #c8f02c1a}
+.ladder strong{font:700 24px var(--mono);color:var(--acid)}
+.ladder p{margin:0;color:var(--soft);font-size:15px}
+.brules{margin:0 0 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.brules div{border-top:1px solid var(--line);padding-top:8px}
+.brules dt{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acid)}
+.brules dd{margin:4px 0 0;font-size:15px}
+.bhead{margin-bottom:14px}.bhead h3{text-transform:uppercase;font-size:20px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.bg{border:1px solid var(--line);background:#0a1010e6;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.bg .gh{margin:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bg .gh button{font:700 15px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.bg .gh span{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--soft);text-align:right}
+.bg .br{margin:0;display:grid;gap:2px;border-top:1px dashed var(--line);padding-top:8px}
+.bg .br b{font:700 15px var(--mono);color:var(--acid)}
+.bg .br code{font:400 12px var(--mono);color:var(--soft)}
+.bg .br p{margin:0;font-size:14.5px}
+.bg.void{background:#000;border-color:#ff5a4e55;border-style:dashed}.bg.void .gh button,.bg.void .br b{color:var(--red)}
+.bg.flash,.card.flash{animation:fl 1.6s ease-out}
+.curses{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}
+.curses h3{text-transform:uppercase;font-size:20px;color:var(--red);margin-bottom:10px}
+.curses>p{max-width:60em;margin:0 0 10px}
+#cgrid{margin-top:16px}
+#cgrid .card{border-top:2px solid var(--red)}
+.fqs{display:grid;gap:34px}
+.fqs h3{text-transform:uppercase;font-size:16px;letter-spacing:.08em;color:var(--acid);margin-bottom:6px}
+.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+@media(max-width:860px){.ladder,.brules,.fq{grid-template-columns:minmax(0,1fr)}}
+
+.galwrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.gmenu{position:sticky;top:76px;display:grid;gap:10px}
+.gmenu button{font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--line);text-align:left;cursor:pointer;min-height:44px;padding:8px 12px;width:100%}
+.gmenu button span{opacity:.6;margin-left:4px}
+.gmenu button:hover{border-color:#c8f02c66}
+.gmenu button[aria-pressed=true]{background:#c8f02c14;color:var(--acid);border-color:var(--acid)}
+.gm-top{font-weight:700!important}
+.gm-group{display:grid;gap:0}
+.gm-subs{display:grid;gap:6px;margin-left:18px;padding:8px;background:#000000a6;border:1px solid var(--line);border-top:0}
+.gm-sub{background:#0306068c!important;font-size:12px!important;min-height:38px!important}
+.gm-sub[aria-pressed=true]{background:#c8f02c14!important}
+#gal>.gtop:first-child,#gal>.more:first-child{margin-top:0}
+.csub{margin:34px 0 14px;text-transform:uppercase;font-size:18px;letter-spacing:.04em;color:var(--red)}
+.csub span{font:400 12px var(--mono);letter-spacing:.08em;color:var(--soft);margin-left:10px}
+#curses .card{border-top:2px solid var(--red)}
+#curses .card.void{background:#000;border-style:dashed;border-color:#ff5a4e55}
+.curse .cg{margin:0;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.curse .cg .bn{font-size:13px;text-transform:none}
+.curse.void h3,.curse.void .cg .bn{color:var(--red)}
+@media(max-width:860px){.galwrap{grid-template-columns:minmax(0,1fr)}.gmenu{position:static;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.gmenu>.gm-top{grid-column:1/-1}}
+
+/* round 3: daily tag on one line, full-width headings */
+.bnw{white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.dly{font-size:8.5px!important;letter-spacing:.06em!important;padding:0 3px!important;margin-left:0!important;line-height:1.5;vertical-align:0!important}
+.gb li{flex-wrap:nowrap}.gb .tier{min-width:66px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:10px}
+.head>div:first-child,.head h2,.head h3{max-width:none;width:100%}
+.head p{max-width:60em}
+.head>.note,.head>.gs{justify-self:start}
+.promoh{margin:0 0 18px;max-width:none}
+#season .pre{margin-bottom:6px}
+.curse .fine{margin:0;font-size:13.5px;color:var(--soft);border-left:2px solid #ff5a4e66;padding-left:8px}
+
+.gcur .cn{color:var(--red);text-decoration-color:#ff5a4e66;font-size:14px}
+.statq .stats{list-style:none;margin:6px 0 10px 30px;padding:0;display:grid;gap:8px;max-width:60ch}
+.statq .stats li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);padding:8px 12px}
+.statq[open] .stats li{animation:statin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.statq .sn{display:flex;align-items:center;gap:10px;font:700 15px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.statq .sn i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--c);color:var(--c);font-size:13px;box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
+.statq .sd{font-size:15px}
+.st3{font-family:var(--mono);color:var(--acid)}
+@keyframes statin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.statq .stats{margin-left:0}.statq .stats li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+footer .bref{font-size:12px;text-align:right;letter-spacing:.06em;text-transform:uppercase}
+.legal{max-width:none!important;padding-top:18px}
+.lcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 30px}
+.lcols section{border-top:1px solid var(--line);padding-top:8px}
+.legal .lt{font-size:11px!important;margin-bottom:6px!important}
+.legal p{font-size:11.5px!important;line-height:1.55;text-align:justify;hyphens:auto}
+.lfoot{margin-top:18px!important;border-top:1px solid var(--line);padding-top:10px;text-align:center!important;letter-spacing:.08em;text-transform:uppercase;font-size:11px!important;color:var(--ink)}
+.lr{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border:1px solid currentColor;border-radius:50%;font:700 .68em/1 var(--mono);vertical-align:.08em;margin:0 .05em;text-transform:none;letter-spacing:0}
+.orig .fine{display:inline-block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.04em;color:var(--soft)}
+.lrc{margin:0;font:400 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);opacity:.8}
 </style>
 </head>
 <body>
 
-<nav aria-label="Site"><div class="wrap"><b>Don't Forget to Die!™</b><a href="#season">Season 1034</a><a href="#map">Map</a><a href="#people">Characters</a><a href="#gods">Gods</a><a href="#lore">Lorebooks</a><a href="#secrets">Secrets</a><a href="#faq">FAQ</a></div></nav>
+<nav aria-label="Site"><div class="wrap"><b>Don't Forget to Die!™</b><a href="#season">Season 1034</a><a href="#map">Map</a><a href="#people">Characters</a><a href="#gods">Sponsoring Gods</a><a href="#lore">Lorebooks</a><a href="#boons">Boons</a><a href="#curses">Curses</a><a href="#secrets">Secrets</a><a href="#faq">FAQ</a></div></nav>
 
 <header class="hero band">
 <div class="wrap">
@@ -355,18 +465,18 @@ tspan.glt.on{fill:var(--red)}
 <p class="catch">Trust Nobody. Watch Everybody.</p>
 <p class="lede live">Season streaming now!</p>
 <ul class="facts">
-<li><strong>99</strong>floors</li>
-<li><strong aria-label="3,999,960">3,999,96<span class="glt" aria-hidden="true">0</span></strong>climbers</li>
+<li><strong>99,999</strong>Live Floors</li>
+<li><strong aria-label="3,999,960">3,999,96<span class="glt" aria-hidden="true">0</span></strong>Climbers</li>
 <li><strong>300</strong>participating worlds</li>
-<li><strong>2,100</strong>sponsoring gods</li>
-<li><strong>4.137682915E15</strong>current viewers</li>
+<li><strong>2,100</strong>Sponsoring Gods</li>
+<li><strong>4.137682915E15</strong>current Viewers</li>
 </ul>
 <div class="cursel"><p class="pre">Your current selection</p><dl><dt>Floor</dt><dd>01-00426 "Szerenmark"</dd><dt>Remaining Climbers</dt><dd aria-label="40">4<span class="glt" aria-hidden="true">0</span></dd><dt>Planet</dt><dd>Earth</dd><dt>Sponsoring Gods</dt><dd>20</dd></dl></div>
-<div class="cta"><a class="btn p" href="#season">Watch Season 1034</a><a class="btn" href="#lore">Read the lorebooks</a><a class="btn" href="#map">Open the map</a></div>
+<div class="cta"><a class="btn p" href="#season">Watch Season 1034</a><a class="btn" href="#map">Open the map</a></div>
 <p class="sys"><span>SYSTEM NOTICE</span><br>Lorebooks I and II are now available to Viewers. Floor One secrets will remain sealed until requested. Thank you for your compliance.</p>
 </div>
 
-<svg class="tower" viewBox="0 0 600 680" role="img" aria-label="A ten-floor wireframe tower drawn in green lines on a dark grid, watched by five eyes. Floor 01-00426, Szerenmark, is lit. Current viewers 4.08425206E10, sponsoring gods 20, climbers 40 remaining.">
+<svg class="tower" viewBox="0 0 600 680" role="img" aria-label="A ten-floor wireframe tower drawn in green lines on a dark grid, watched by five eyes. Floor 01-00426, Szerenmark, is lit. Current Viewers 4.08425206E10, Sponsoring Gods 20, Climbers 40 remaining.">
 <defs>
 <pattern id="hg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c8f02c" stroke-opacity=".07"/></pattern>
 <clipPath id="tw"><path d="M215 680 C230 470 255 250 278 70 L322 70 C345 250 370 470 385 680Z"/></clipPath>
@@ -376,7 +486,7 @@ tspan.glt.on{fill:var(--red)}
 <rect width="600" height="680" fill="url(#hg)"/>
 <rect x=".5" y=".5" width="599" height="679" fill="none" stroke="#1f2c26"/>
 <g font-family="Space Mono, ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#8a9a8f">
-<text x="18" y="28">OBSERVATION FEED // F01-00426</text>
+<text x="18" y="28"><tspan fill="#b48cff" font-weight="700">GCAST™</tspan> OBSERVATION FEED // F01-00426</text>
 <text x="582" y="28" text-anchor="end" fill="#c8f02c">&#9679; LIVE</text>
 </g>
 <g fill="none" stroke="#c8f02c" stroke-width="1.5" stroke-opacity=".55">
@@ -428,20 +538,20 @@ tspan.glt.on{fill:var(--red)}
 
 <section id="season" class="band">
 <div class="wrap">
+<p class="pre">Now broadcasting</p>
+<h2 class="promoh">Season 1034: Ultimate Betrayal</h2>
 <div class="promo">
 <div>
-<p class="pre">Now broadcasting</p>
-<h2>Season 1034: Ultimate Betrayal</h2>
 <p class="catch">Trust Nobody. Watch Everybody.</p>
 <p>For 1,033 spectacular seasons, we've brought you unforgettable adventures, extraordinary mortals, breathtaking victories, and some of the finest tragedies in divine broadcasting history.</p>
 <p>This season, we're putting loyalty to the ultimate test!</p>
 <p>Four million ordinary souls. Five competing factions. Hundreds of registered Divine Sponsors. Countless opportunities to disappoint one another.</p>
 <p>Watch strangers become friends, friends become lovers, lovers become enemies, and enemies become surprisingly convenient allies.</p>
-<p>Discover incredible worlds, witness spectacular feats of magic, and follow the rise of extraordinary mortal talent as our climbers navigate the most dangerous obstacle of all:</p>
+<p>Discover incredible worlds, witness spectacular feats of magic, and follow the rise of extraordinary mortal talent as our Climbers navigate the most dangerous obstacle of all:</p>
 <p class="punch">Other people.</p>
-<p>Will they honor their promises when everything is on the line? Will they stand beside their companions when the Gods offer something better? Will yesterday's sworn brother become tomorrow's highest-rated elimination?</p>
+<p>Will they honor their promises when everything is on the line? Will they stand beside their companions when the Sponsoring Gods offer something better? Will yesterday's sworn brother become tomorrow's highest-rated elimination?</p>
 <p>We certainly hope so!</p>
-<p>With exclusive GODCAST™ programming, live alliance tracking, divine sponsorship coverage, betrayal predictions, and our all-new Betrayal Board™, Season 1034 brings you closer than ever to the relationships that make the Tower such an extraordinary entertainment experience.</p>
+<p>With exclusive <b class="gc">GODCAST™</b> programming, live alliance tracking, divine sponsorship coverage, betrayal predictions, and our all-new Betrayal Board™, Season 1034 brings you closer than ever to the relationships that make the Tower such an extraordinary entertainment experience.</p>
 <p>Make friends. Pick favorites. Take sides.</p>
 <p>And remember: just because they would die for each other doesn't mean they won't kill each other!</p>
 </div>
@@ -449,10 +559,10 @@ tspan.glt.on{fill:var(--red)}
 <p class="big">Trust Is Temporary. Glory Is Forever.</p>
 <dl>
 <dt>For spectators</dt><dd>Keep Your Friends Close. Keep Watching.</dd>
-<dt>For sponsors</dt><dd>Loyalty Has Its Price.</dd>
+<dt>For Sponsors</dt><dd>Loyalty Has Its Price.</dd>
 <dt>Join the conversation</dt><dd class="hash">#UltimateBetrayal</dd>
 </dl>
-<p class="orig">Don't Forget to Die!™<br><i>An Ascension Labs Original Series.</i></p>
+<p class="orig">Don't Forget to Die!™<br><i>An Ascension Labs Original Series.</i><br>Streaming exclusively on <b class="gc">GODCAST™</b><br><span class="fine">© Ascension Labs · Climber liferights <span class="lr" role="img" aria-label="Liferight">L</span> Ascension Labs</span></p>
 </aside>
 </div>
 </div>
@@ -478,28 +588,26 @@ tspan.glt.on{fill:var(--red)}
 <section id="people" class="band">
 <div class="wrap">
 <div class="head">
-<div><h2>Characters and creatures</h2><p>Everyone a climber can meet, fight, or flee from. The full detail stays in the lorebooks.</p></div>
+<div><h2>Characters and creatures</h2><p>Everyone and everything a Climber can fuck, fight, or flee from. Find full details in the <a href="#lore">Lorebooks</a> section.</p></div>
 <div class="gs"><label for="gq">Search the gallery</label><input id="gq" type="search" placeholder="Try Knot, level 10, or Aschenlas" autocomplete="off"></div>
 </div>
-<div class="chips gk" id="gchips"></div>
-<div class="grid" id="grid"></div>
-<h3 class="more" id="morehead" hidden></h3>
-<div class="grid mini" id="grid2"></div>
-<h3 class="more" id="morehead2" hidden></h3>
-<div class="grid mini" id="grid3"></div>
+<div class="galwrap">
+<nav class="gmenu" id="gchips" aria-label="Show in the gallery"></nav>
+<div id="gal" aria-live="polite"></div>
+</div>
 </div>
 </section>
 
 <section id="gods" class="band">
 <div class="wrap">
 <div class="head">
-<div><h2>The Gods</h2><p>Twenty gods sponsor the climbers who amuse them, while the whole universe watches.</p></div>
-<p class="note">Each god appears under the handle it uses on the System. Their true names stay hidden in the lorebook until you tap them.</p>
+<div><h2>The Sponsoring Gods</h2><p>Meet Earth's Twenty Sponsoring Gods in all their celestial glory!</p></div>
+<p class="note">Please refer to all Sponsoring Gods by their submitted <b class="gc">GODCAST™</b> handles. Requests for True Name privileges can be submitted to their respective pantheon representatives.</p>
 </div>
 <div class="grid" id="ggrid"></div>
 <div class="glitch" role="group" aria-label="Display error: records that do not exist">
 <p class="err" data-t="ERR 0x0000 // SPONSOR TABLE RETURNED RECORDS THAT DO NOT EXIST">ERR 0x0000 // SPONSOR TABLE RETURNED RECORDS THAT DO NOT EXIST</p>
-<p class="errsub">Unregistered entities. Origin: the Void. These entries are not sponsors and should not be displayed.</p>
+<p class="errsub">Unregistered entities. Origin: the Void. These entries are not Sponsors and should not be displayed.</p>
 <div class="grid" id="vgrid"></div>
 </div>
 </div>
@@ -509,7 +617,7 @@ tspan.glt.on{fill:var(--red)}
 <div class="wrap">
 <div class="head">
 <div><h2>Lorebooks</h2><p>Browse by book and section, or search every entry at once.</p></div>
-<p class="note">Cross-references like (see 9.4) are links. The gods' true names and the floor's secrets stay hidden until you choose to reveal them.</p>
+<p class="note">Cross-references like (see 9.4) are links. The Sponsoring Gods' true names and the floor's secrets stay hidden until you choose to reveal them.</p>
 </div>
 <div class="grid">
 <aside class="side">
@@ -519,6 +627,51 @@ tspan.glt.on{fill:var(--red)}
 </aside>
 <div class="book" id="book"></div>
 </div>
+</div>
+</section>
+
+<section id="boons" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Boons</h2><p>Every Sponsoring God grants Boons, gifts that quietly change how the world treats a Climber. Natives feel the effect and never learn the cause, so they call it luck, charm, or fate.</p></div>
+<p class="note">Most Boons are always at work. Boons marked Daily act once and return at dawn.</p>
+</div>
+<ol class="ladder">
+<li><span class="tier">Lesser Boon</span><strong>75 favor</strong><p>Granted soon after a Sponsoring God takes a Climber on at 50 favor.</p></li>
+<li><span class="tier">Moderate Boon</span><strong>200 favor</strong><p>Granted as the Sponsor's favor deepens.</p></li>
+<li><span class="tier">Greater Boon</span><strong>350 favor</strong><p>A Sponsoring God's strongest gift, saved for their most entertaining Climber.</p></li>
+</ol>
+<dl class="brules">
+<div><dt>Kept</dt><dd>A Climber keeps each earlier Boon when a stronger one arrives.</dd></div>
+<div><dt>Spoken</dt><dd>Each Boon has a word a Climber can speak to the System to lean on it in the moment.</dd></div>
+<div><dt>Lost</dt><dd>A Boon fades when favor falls below what earned it, and every Boon ends when the Sponsoring God walks away.</dd></div>
+<div><dt>Limited</dt><dd>No Boon reveals a secret the Climber hasn't earned. Sworn enemies, betrayed factions, and anyone the Climber attacked can stay hostile, and unique creatures such as the Smok, the Basilisk, and the Pale Queen ignore Boons that calm ordinary beasts and the ordinary dead.</dd></div>
+</dl>
+<div class="head bhead">
+<div><h3>Boon directory</h3><p>Tap a Sponsoring God's handle to see their tile in the Sponsoring Gods section.</p></div>
+<div class="gs"><label for="bq">Search Boons</label><input id="bq" type="search" placeholder="Try duel, royal, or daily" autocomplete="off"></div>
+</div>
+<div class="chips gk" id="bchips"></div>
+<div class="bgrid" id="bgrid"></div>
+</div>
+</section>
+
+<section id="curses" class="band">
+<div class="wrap">
+<div class="head">
+<div><h2>Curses</h2><p>Lasting punishments the Sponsoring Gods lay on Climbers. A Curse never touches a Climber's own choices or feelings. It changes how the people, creatures, and things around them behave, and natives feel the effect without ever knowing the cause.</p></div>
+<p class="note">At most three per Climber. A fourth drives out the oldest.</p>
+</div>
+<dl class="brules">
+<div><dt>Abandonment</dt><dd>A Sponsoring God lays their own Signature Curse when they give up on a Climber they Sponsored, or when their favor falls to -100.</dd></div>
+<div><dt>Breach</dt><dd>Telling natives the truth about the Tower brings either the angriest Sponsoring God's Signature Curse or a Common Curse that any Sponsoring God may throw.</dd></div>
+<div><dt>Lifting</dt><dd>A Signature Curse lifts when the Climber wins that Sponsoring God's favor back above zero. A Common Curse lasts until its floor ends.</dd></div>
+<div><dt>Administration</dt><dd>A Climber who breaches again while carrying three Curses is flagged by Administration, and every native on the floor turns hostile.</dd></div>
+</dl>
+<h3 class="csub">Common Curses <span>Any Sponsoring God may throw these</span></h3>
+<div class="grid mini" id="cgrid"></div>
+<h3 class="csub">Signature Curses <span>One per Sponsoring God, from their own grudge</span></h3>
+<div class="grid mini" id="sgcurse"></div>
 </div>
 </section>
 
@@ -535,10 +688,9 @@ tspan.glt.on{fill:var(--red)}
 <section id="faq" class="band">
 <div class="wrap">
 <div class="head">
-<div><h2>Questions climbers ask</h2><p>How the Tower works, before it works on you.</p></div>
-<p class="note">Answers drawn from Lorebook I.</p>
+<div><h2>Questions Viewers ask</h2><p>Everything you've wanted to know about the Climbers, answered by Ascension Labs Viewer Relations.</p></div>
 </div>
-<div class="grid" id="faqs"></div>
+<div class="fqs" id="faqs"></div>
 </div>
 </section>
 
@@ -547,9 +699,20 @@ tspan.glt.on{fill:var(--red)}
 
 <footer class="band">
 <div class="wrap">
-<div><b>Don't Forget to Die!™</b><p>Season 1034: Ultimate Betrayal · #UltimateBetrayal</p><p><i>An Ascension Labs Original Series.</i></p></div>
-<p>A working draft.</p>
-<div class="legal"><p class="lt">Viewer notice</p><p>Ascension Labs encourages meaningful emotional investment in featured climbers. Continued availability of individual climbers, relationships, alliances, and preferred narrative outcomes cannot be guaranteed.</p><p>Participant mortality does not constitute grounds for subscription cancellation. Alternative climber recommendations will be provided where available.</p><p>Trust Is Temporary. Glory Is Forever. All lives reserved.</p></div>
+<div><b>Don't Forget to Die!™</b><p>Season 1034: Ultimate Betrayal · Streaming on <b class="gc">GODCAST™</b> · #UltimateBetrayal</p><p><i>An Ascension Labs Original Series.</i> © Ascension Labs</p></div>
+<p class="bref">Broadcast ref. DFTD-S1034-F01-00426<br>Feed classification: Divine Audiences Only</p>
+<div class="legal">
+<div class="lcols">
+<section><p class="lt">Viewer Notice</p><p>Ascension Labs encourages meaningful emotional investment in featured Climbers. Continued availability of individual Climbers, relationships, alliances, and preferred narrative outcomes cannot be guaranteed.</p><p>Participant mortality does not constitute grounds for subscription cancellation, refund, or credit. Alternative Climber recommendations will be provided where available.</p></section>
+<section><p class="lt">Copyright and Liferights</p><p>© Ascension Labs, Seasons 1 through 1034. All rights reserved. No part of this broadcast may be reproduced, rebroadcast, or prophesied without the prior written consent of Ascension Labs.</p><p><span class="lr" role="img" aria-label="Liferight">L</span> All Climber lives, likenesses, voices, memories, and final moments are reserved by Ascension Labs under the Participant Liferights Agreement. Liferights are non-transferable, survive the Climber, and do not revert to next of kin.</p></section>
+<section><p class="lt">Trademarks</p><p>Don't Forget to Die!™, Ultimate Betrayal™, Betrayal Board™, and Ascension Labs® are trademarks of Ascension Labs. GODCAST™ and GCAST™ are trademarks of their registered owner and are used under license. All Sponsoring God handles are the property of their respective submitters.</p></section>
+<section><p class="lt">Arcane Licensing</p><p>Arcane theorems referenced or depicted in this broadcast are © Arcanum Rights Holdings and are licensed exclusively to registered Sponsoring Gods, faction figures, and approved creatures. Climbers hold no arcane license. Unlicensed use by a Climber is monitored, logged, and penalized under Section 7 of the Participant Agreement.</p></section>
+<section><p class="lt">Sponsor Disclaimer</p><p>Sponsor transmissions are relayed without comment and do not reflect the views of the Tower, the System, Administration, or Ascension Labs. Boons are fully licensed. Curses are the sole responsibility of the Sponsoring God who lays them. Requests for True Name privileges must be submitted to the appropriate pantheon representative.</p></section>
+<section><p class="lt">Content Advisory</p><p>Rated D for Divine Audiences. Contains violence, betrayal, mortal peril, divine interference, and adult situations. Mortal discretion is advised. Viewership figures are estimates and should not be used as the basis for intergalactic sponsorship negotiation.</p></section>
+<section><p class="lt">Native Participation</p><p>Floor 01-00426 "Szerenmark" and its natives are property of the Tower. Natives are unaware of the broadcast and have not been asked to consent to it. Any resemblance to persons living, dead, or held in stasis is entirely intentional.</p></section>
+</div>
+<p class="lfoot">© Ascension Labs. All rights reserved. <span class="lr" role="img" aria-label="Liferight">L</span> All lives reserved.<br>Trust Is Temporary. Glory Is Forever.</p>
+</div>
 </div>
 </footer>
 
@@ -580,23 +743,13 @@ const places=[
 {n:'Himmelsschody',sec:30,x:600,y:72,k:'peak',never:1}];
 const routes=[['Targ Ring','Feldowice','31.5','1 h',.7],['Rzeczhafen','Lianka valley','31.6','30 min'],['Rzeczhafen','Błotmoor','31.7','2 h'],['Nordbrama','Królweg','31.8','30 min'],['Królweg','Wartzhai','31.9','5 h',.35],['Królweg','Aschenlas','31.10','2 h'],['Aschenlas','Kurhanberg','31.11','3 h'],['Wartzhai','Himmelsschody','31.12','3 h'],['Lianka valley','Mostfurt','31.13','4 h'],['Feldowice','Kłosheim','31.14','3 h'],['Mostfurt','Kłosheim','31.15','5 h'],['Błotmoor','Soljima','31.16','3 h'],['Błotmoor','Zatō-ji','31.17','3 h'],['Ryūhof','Hohenwola','31.1'],['Hohenwola','Targ Ring','31.2'],['Targ Ring','Rzeczhafen','31.3'],['Targ Ring','Nordbrama','31.4']];
 
-const faqs=[
-['What is Don\'t Forget to Die!?','A death game watched by gods. Ordinary people taken from Earth must cross the Tower one floor at a time, and every floor is a whole world with its own people, history, and dangers.'],
-['Who are the climbers?','People from every country and walk of life, most of them taken in the middle of an ordinary day. They remember their whole lives but not the moment they were taken, arrive with only the clothes they wear, and understand every floor\'s languages. You are Climber #41.'],
-['How long does a floor last?','Seven days from arrival, or until one faction is credited with the floor\'s objective. Only one ever gets the credit, whatever alliances helped it.'],
-['Do I have to join a faction?','No. You can join a faction, leave it, or betray it, and betrayal is never forgotten. Climbers who join none arrive somewhere at random and face the climb as Wanderers.'],
-['How do I get stronger?','Only through sponsorship. A god backs you once its favor runs high enough, you can hold two sponsors at once, and each level they grant raises an attribute and teaches a skill.'],
-['What do the gods want to see?','Feats: kills and duels, nerve at the brink of death, mercy and kept oaths, deception and bargains, seduction and spectacle, and progress toward the objective. Each god loves some feats and despises others, and they tire of the same one repeated in a day.'],
-['What if I\'m not at the Stair when the floor ends?','You\'re carried up anyway, but your sponsors\' favor drops and your companions are parted from you.'],
-['Is death permanent?','Yes. A sponsor can pull you back once per floor, and it always collects. With no sponsor, or after that rescue is spent, you stay dead.'],
-['Can I tell the natives they live in a tower?','That\'s a breach. Every god\'s favor drops and the most offended god curses you. Breach again while carrying three curses and Administration flags you, and every native on the floor turns hostile.'],
-['What does magic cost?','Your body. Attunement wakes at the third level, and overreaching brings nosebleeds, shaking hands, and fever. A climber who keeps casting can spend themselves into collapse.'],
-['How big can my party be?','You and two companions.'],
-['What carries to the next floor?','Faction, rank, skills, magic, blessings, the gods\' relics, bonds, standing, and favor. Levels, gold, and ordinary gear stay behind.']];
+const faqs=[["The show", [["What is Don't Forget to Die!™?", "Ascension Labs' longest-running original series, streaming exclusively on GODCAST™. Ordinary people taken from Earth, known as Climbers, cross the Tower one floor at a time while the Sponsoring Gods watch, cheer, and place their bets. Every floor is a whole world with its own people, history, and dangers."], ["Who are the Climbers?", "Ordinary people from every country and walk of life, most of them collected in the middle of an ordinary day. They remember their whole lives on Earth but not the moment they were taken. They arrive with only the clothes they're wearing, and they understand every floor's languages without knowing why. The System addresses each one by a registration number."], ["Do the Climbers know they're being watched?", "They know the Sponsoring Gods are watching, because their Sponsors message them through the System, and the System even reports how many lesser deities are tuned in. What they never get is an explanation. The System won't say why the Tower exists or where the climb leads, and no one will tell them how much time is passing on Earth."], ["How long does a floor last?", "Seven days from the Climbers' arrival, or until one faction is credited with the floor's objective, whichever comes first. Only one faction ever gets the credit, whatever alliances helped it, which keeps betrayal ratings reliably high."], ["What happens when a floor ends?", "The whole floor freezes in stasis. Climbers standing at the Stair ascend with their companions beside them. Stragglers are carried up anyway, but their Sponsors' favor drops and their companions are parted from them. The winning faction receives a prize from the Tower, and the losing factions lose standing and see some of their Climbers culled."], ["What carries over to the next floor?", "Faction, rank, the Sponsoring Gods' relics, bonds, standing, and favor. Levels, gold, and ordinary gear stay behind, and every Climber starts the next floor at its preset level, ten levels above the last."]]], ["Stats and levels", [["How are Climbers measured?", "By five stats. Might covers fighting, force, and endurance. Subterfuge covers lying, stealth, and theft. Arcana covers hidden knowledge and resisting the unnatural. Gravitas covers persuasion, command, and seduction. Will covers intimidation, interrogation, and holding out. An ordinary person sits at about 3 in each, so anything higher is worth watching."], ["How do Climbers level up?", "By earning enough acclaim while a Sponsoring God backs them. Each level brings two stat points: the Sponsor raises the stat they care about, and the Climber places the other."], ["Does a Climber have to fight to rise?", "No. Healing, bargains, secrets, seduction, oaths, revelry, and mercy are all feats, so a Climber who never draws a weapon can climb as fast as a soldier, provided some Sponsoring God enjoys watching it. The Sponsoring Gods do get bored, though, and the same kind of feat earns less each time it's repeated in a day."], ["Can Climbers use magic?", "No. Climbers are not authorized to use magic. Every Climber is contractually obligated to remain mundane for the duration of the climb, to prevent the unauthorized amateur use of copyrighted arcane theorems. Arcane rights in the Tower are held exclusively by Arcanum Rights Holdings, which licenses them to the Sponsoring Gods, the faction figures, and certain creatures, and Ascension Labs has declined to purchase Climber-tier licensing at current rates. Rest assured that every Climber is monitored around the clock, and unlicensed magic use is detected and punished. Any strange powers you see on the feed are fully licensed Boons from a Climber's Sponsors."]]], ["Acclaim", [["What is acclaim?", "A Climber's fame. Acclaim measures how impressive their deeds have been, and it's what earns them levels. When a Climber truly accomplishes something, the System calls it a feat and announces how much acclaim it earned."], ["How much acclaim does a feat earn?", "5 for a minor feat, 10 for a notable one, 20 for a major one, and 50 for a legendary one that the whole floor will talk about. Smaller efforts count too: most real attempts earn 1, win or lose, until a Climber leans on the same stat too often in one day. The Sponsoring Gods get bored, so the same kind of feat earns less each time it's repeated in a day."], ["How much acclaim does a level take?", "Level 2 takes 10 in total, level 3 takes 30, level 4 takes 60, and level 5 takes 100. These are running totals, so a Climber never spends acclaim to level up, and acclaim is never lost."], ["My favorite Climber has plenty of acclaim. Why haven't they leveled up?", "They need a Sponsor. Only a Sponsoring God can raise a Climber, so their acclaim waits until one backs them, and the System tells them when they've earned a level that no Sponsoring God has granted yet. In the meantime, the System's leaderboard, which the Sponsoring Gods follow closely, keeps ranking every Climber by level."], ["What's the difference between acclaim and favor?", "Acclaim is how impressive a Climber is, and favor is how much one particular Sponsoring God likes them. Each Climber has one acclaim total, which earns levels and stat points and never drops. Favor is a separate score with each Sponsoring God, earns Sponsors, Boons, gifts, and rescue from death, and can fall as fast as it rises."]]], ["Sponsoring Gods, favor, and Boons", [["How does a Climber get a Sponsor?", "By earning a Sponsoring God's favor. At 25 favor, a Sponsoring God is watching closely, and at 50 they become the Climber's Sponsor. The Sponsoring Gods who lean toward a Climber's faction start at 25, so faction Climbers are halfway there with them, while Wanderers start at zero with everyone. A Climber can hold two Sponsors at once, and each Sponsor resents the other and says so."], ["What earns a Sponsoring God's favor?", "Feats that Sponsoring God enjoys, while feats they despise cost favor. Every real attempt also pleases the Sponsoring Gods who prize the stat behind it, even in failure, and long odds please them more. Climbers can also court a Sponsoring God directly with a prayer, a toast, or an offering made in their name, once a day for each Sponsoring God and for no more than two Sponsoring Gods a day."], ["What are Boons?", "Gifts from a Sponsor that change how the world treats a Climber. They aren't spells: people simply react to the Climber differently and never know why. Every Sponsoring God offers three, and the full list is in the Boons section."], ["What else do Sponsors give?", "From 125 favor, gifts from the Sponsoring God's own domain, which a Climber may accept or decline. From 250, a chance at that Sponsoring God's own relic. From 400, one rescue from death per floor."], ["What are Curses?", "A Sponsoring God's grudge made real. A Curse never controls what a Climber does or feels; it changes how the world treats them. A Sponsoring God lays their own Curse when their favor falls to -100 or when they give up on Sponsoring a Climber, and the Curse lifts when that Sponsoring God's favor climbs back above zero. A Climber can carry three at once, and every Curse is listed in the Curses section."], ["Why don't the Climbers just tell the natives the truth?", "That's a breach of the fourth wall. Natives take such talk as madness, heresy, or threat, every Sponsoring God's favor drops, and the Climber is cursed, either by the angriest Sponsoring God or with a Common Curse such as constant bad luck. A Climber who breaches again while carrying three Curses is flagged by Administration, and every guard and native on the floor turns on them. We don't recommend it, but we do recommend watching it."]]], ["Fights, wounds, and death", [["How are fights decided?", "The System compares the same stat on both sides, such as Might against Might or Subterfuge against Subterfuge, and then lets the situation tip the scale. Good gear, companions, and a foe who is already hurt help, while being unarmed, outnumbered, or badly wounded hurts. The result lands at Favored, Even, Outmatched, or Hopeless. There are no dice, so a clever plan improves the odds and a reckless one ruins them. The same rule covers lies, arguments, and seductions."], ["How do wounds work?", "A Climber moves from unbroken to marked, wounded, faltering, and spent. Once wounded, everything gets harder, not only fighting. Rest heals slowly, a night's sleep heals a lot, and bandages and draughts help. Some injuries, like a lost hand, are permanent."], ["Is death permanent?", "Usually. A Sponsor holding at least 400 favor can pull their Climber back once per floor, at a cost of 100 favor and a lasting mark, and the lost favor usually takes that Sponsoring God's Greater Boon with it. Few Climbers earn a rescue on the early floors, so most must grow strong enough to keep themselves alive. Companions and other Climbers who die stay dead."], ["Does it matter who a Climber kills?", "Very much. Killing a Climber or a faction figure turns that whole faction against the killer, and every member's bond with them drops sharply. Killing natives in a town raises a Climber's heat with the guards, who cool off over time but attack on sight once checkpoints and curfews begin. Beasts and monsters are fair game, and no one mourns them. Sparring is safe, as long as everyone agrees it's sparring."]]], ["Relationships and parties", [["How do the Climbers' relationships work?", "Every named Climber and native holds a bond with each Climber, from -500 to 500. The bands run Nemesis at -400 and below, Hostile from -399, Distrustful from -249, Neutral from -99 to 99, Ally from 100, Loyal from 200, Romantic from 300, and Intimate from 400. Bonds grow a few points at a time through smiles, thanks, touch, and confidences, and harsh moments cost more than warm ones earn. A single attack costs 80 points."], ["Can Climbers fall in love?", "Yes, and we encourage you to have opinions about it. Romance grows from the same bond: someone must reach Romantic before they want a relationship, and Intimate before they want more. Climbers can grow as close to one another as they like, but natives and faction figures can only grow so close on each floor, and some never open up at all. A Loyal companion who travels in a Climber's party can pass that limit for as long as they stay."], ["How big is a Climber's party?", "A Climber and two companions. Anyone Loyal and present can join, and a tamed creature takes up one of the places."], ["Do other Climbers change off camera?", "Yes. Every Climber earns levels, better gear, and Sponsors of their own, whether or not they're on your feed."]]], ["Factions", [["Do Climbers have to join a faction?", "No. Most fall in with one of the five factions on arrival, and those who join none climb as Wanderers. A Climber can leave a faction, join another, or betray one outright. Betrayal is never forgotten, and a betrayed faction never takes the Climber back."], ["What does each faction offer?", "The Charnel Legion offers fighters and brute force; the Adamantine Writ, legal authority and protection; the Hierophant Circle, answers and research; the Insatiate Revel, invitations and leverage over nobles; and the Pale Knot, contacts, safehouses, and quiet jobs. Wanderers get help from common folk and start with no factions against them. Every faction has five ranks, and the fifth also needs the leader's approval."]]], ["Beasts and monsters", [["Is every creature hostile?", "No. Some attack on sight, and others ignore Climbers unless they're bothered. Where a Climber is and the time of day decide what turns up, and night is worse. Locals know the creatures near their homes, which makes them excellent people to ask."], ["Can Climbers tame creatures?", "Many of them. Each creature wants something different, such as food, patience, respect, or a bargain, and every real step earns its trust. A few monsters that talk, including the Rusałka, the Pale Queen, and the Hobgoblin Chief, can be won over at a steep price. The Smok, the Basilisk, and a few others can never be tamed. A tamed creature stays until the floor ends or it's released, and it keeps its own nature, so a wolf still acts like a wolf."]]]];
 
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const LR='<span class="lr" role="img" aria-label="Liferight">L</span>';
+const gcx=t=>esc(t).replace(/GODCAST™/g,'<b class="gc">GODCAST™</b>');
 const q=$('q'),tabs=$('tabs'),idx=$('idx'),jump=$('jump'),book=$('book');
 let cur=0;
 try{const s=localStorage.getItem('dftd-book');if(s!==null&&books[+s])cur=+s}catch(e){}
@@ -666,8 +819,9 @@ let pics=[];
 const bare=x=>x.replace(/^The /,'');
 const picsFor=t=>pics.filter(p=>p.tags.includes(t)).sort((x,y)=>(bare(y.cap)===bare(t))-(bare(x.cap)===bare(t)));
 const img=p=>`<img src="${esc(p.src)}" alt="${esc(p.cap)}" width="${+p.w||1200}" height="${+p.h||800}" loading="lazy" data-zoom="${esc(p.src)}" data-cap="${esc(p.cap)}">`;
-const pic=(name,cls='pic')=>{const f=picsFor(name)[0];return f?`<div class="${cls} has">${img(f)}</div>`:`<div class="${cls}">Picture of ${esc(name)} goes here</div>`};
-const figs=t=>picsFor(t).map(p=>`<figure><span class="feed">${img(p)}</span><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
+const FL='<span class="fl" aria-hidden="true"><i>●</i><b>GCAST™</b><span>FEED</span></span>';
+const pic=(name,cls='pic')=>{const f=picsFor(name)[0];return f?`<div class="${cls} has">${img(f)}${FL}</div>`:`<div class="${cls}">Picture of ${esc(name)} goes here</div>`};
+const figs=t=>picsFor(t).map(p=>`<figure><span class="feed">${img(p)}${FL}</span><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
 const svg=$('mapsvg'),panel=$('panel'),chips=$('chips');
 const P=Object.fromEntries(places.map(p=>[p.n,p]));
 const floor=()=>books[1].secs||[];
@@ -742,52 +896,99 @@ const textOf=s=>s?[s.t,s.d,...s.e.map(e=>e.x)].join(' '):'';
 const tied=t=>({p:people.filter(x=>x.r.test(t)).map(x=>x.n),w:where.filter(x=>x.r.test(t)).map(x=>x.n)});
 
 /* gallery */
-const gq=$('gq'),gchips=$('gchips'),grid=$('grid'),grid2=$('grid2'),morehead=$('morehead'),grid3=$('grid3'),morehead2=$('morehead2');
-let gal=[],gkind='all';
+const gq=$('gq'),gchips=$('gchips'),galEl=$('gal');
+let gal=[],gkind='all',gpart='';
+const tops=[['npcs','NPCs'],['climbers','Climbers'],['beasts','Beasts and Monsters']];
+const parts={npcs:[['figures','Faction Figures'],['natives','People of Szerenmark']],climbers:[['prom','Promising Climbers'],['other','Other Climbers']],beasts:[['unique','Unique Beasts and Monsters'],['common','Other Beasts and Monsters']]};
+const partOf=g=>g.k==='climbers'?(g.prom?'prom':'other'):g.k==='beasts'?(g.uniq?'unique':'common'):g.k;
+const topOf=p=>Object.keys(parts).find(t=>parts[t].some(x=>x[0]===p));
 function buildGallery(){
   gal=[];
   for(const s of lb1()){
     if(s.char){const c=s.char,cl=/climber/i.test(field(c,'Title'))||s.n>=35;const ttl=field(c,'Title');
-      gal.push({k:cl?'climbers':'figures',name:c.name,sub:cl?c.role:(ttl&&!/^None/.test(ttl)?ttl:c.role),tags:[factionOf(s.n),c.age&&/^\d+$/.test(c.age)?c.age+' years old':c.age?'Age '+c.age.toLowerCase():''],sum:first(field(c,'Background')),ref:`e-${s.n}`});}
+      gal.push({k:cl?'climbers':'figures',prom:cl,name:c.name,sub:cl?c.role:(ttl&&!/^None/.test(ttl)?ttl:c.role),tags:[factionOf(s.n),c.age&&/^\d+$/.test(c.age)?c.age+' years old':c.age?'Age '+c.age.toLowerCase():''],sum:first(field(c,'Background')),ref:`e-${s.n}`});}
   }
   const oc=sec1(43);if(oc)for(const e of oc.e){const m=e.x.match(/climbs with the (.+)\.$/);if(!m)continue;gal.push({k:'climbers',name:e.l,sub:e.x.replace(/^.*? is an? /,'').replace(/ who climbs.*$/,''),tags:[m[1].replace(/^the /,'')],sum:'',ref:`e-${e.n.replace('.','-')}`})}
   for(const p of people){const s=sec2(p.s);if(!s)continue;const lv=s.e.map(e=>e.x.match(/stands? at level (\d+)/)).find(Boolean);const w=where.find(x=>x.r.test(textOf(s).replace(/Szerenmark's [^.]*\./,'')));
     gal.push({k:'natives',name:p.n,sub:first(s.d.replace(/^.*? is /,'').replace(/^./,c=>c.toUpperCase())),tags:[lv?'Level '+lv[1]:'',w?w.n:''],sum:(s.e.find(e=>/Personality$/.test(e.l))||{}).x||'',ref:`b1-e-${s.n}`,who:p.n})}
   const tr=sec2(120);if(tr){gal.push({k:'natives',name:'Sir Tadeusz Rydz',sub:'Palace guard knight fighting in the Harvest Tourney',tags:['Harvest Tourney','Ryūhof'],sum:'Sent by Captain Ludmiła Strzelecka to fight in the tourney, and one of the crowd\'s favorites.',ref:'b1-e-120'});gal.push({k:'natives',name:'Ulrich Kessel',sub:'Marshal Ottokar\'s champion in the Harvest Tourney',tags:['Harvest Tourney','Wartzhai'],sum:'Entered in the tourney by Marshal Ottokar Brandwacht, and one of the crowd\'s favorites.',ref:'b1-e-120'})}
   for(const s of lb2())if(s.n>=68&&s.n<=101){const dg=(s.e.find(e=>/Danger$/.test(e.l))||{}).x||'',lv=dg.match(/level (\d+)/),host=/attacks? on sight|(is|are) hostile/.test(dg)?'Hostile':/not hostile/.test(dg)?'Not hostile':'';const hb=(s.e.find(e=>/Habitat$/.test(e.l))||{}).x||'';
-    gal.push({k:'beasts',name:s.t.replace(/^The /,''),sub:s.d.replace(/^.*? (is|are) (an? |the )?/,'').replace(/^./,c=>c.toUpperCase()),tags:[lv?'Level '+lv[1]:'',host],sum:hb,ref:`b1-e-${s.n}`,pn:s.t})}
-  drawGallery();buildGods();
+    gal.push({k:'beasts',uniq:/^The /.test(s.t)&&!/s$/.test(s.t),name:s.t.replace(/^The /,''),sub:s.d.replace(/^.*? (is|are) (an? |the )?/,'').replace(/^./,c=>c.toUpperCase()),tags:[lv?'Level '+lv[1]:'',host],sum:hb,ref:`b1-e-${s.n}`,pn:s.t})}
+  drawGallery();buildGods();buildBoons();
 }
-const kinds=[['all','Everyone'],['figures','Faction figures'],['climbers','Climbers'],['natives','People of Szerenmark'],['beasts','Beasts and monsters']];
 function drawGallery(){
   const lq=gq.value.trim().toLowerCase();
-  gchips.innerHTML=kinds.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===gkind}">${t} <span>${k==='all'?gal.length:gal.filter(g=>g.k===k).length}</span></button>`).join('');
-  const list=gal.filter(g=>(gkind==='all'||g.k===gkind)&&(!lq||has([g.name,g.sub,...g.tags,g.sum].join(' '),lq)));
-  if(!gal.length){grid.innerHTML='<p class="count">Opening the lorebooks…</p>';return}
-  const big=list.filter(g=>picsFor(g.pn||g.name).length),small=list.filter(g=>!picsFor(g.pn||g.name).length);
+  const cnt=f=>gal.filter(f).length;
+  const btn=(k,p,t,n,cls)=>`<button type="button" class="${cls}" data-k="${k}" data-part="${p}" aria-pressed="${k===gkind&&p===gpart}">${esc(t)} <span>(${n})</span></button>`;
+  gchips.innerHTML=btn('all','','All',gal.length,'gm-top')+tops.map(([t,l])=>`<div class="gm-group">${btn(t,'',l,cnt(g=>topOf(partOf(g))===t),'gm-top')}<div class="gm-subs">${parts[t].map(([p,pl])=>btn(t,p,pl,cnt(g=>partOf(g)===p),'gm-sub')).join('')}</div></div>`).join('');
+  if(!gal.length){galEl.innerHTML='<p class="count">Opening the lorebooks…</p>';return}
+  const list=gal.filter(g=>!lq||has([g.name,g.sub,...g.tags,g.sum].join(' '),lq));
   const tg=g=>`<p class="tags">${g.tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`;
-  grid.innerHTML=big.map(g=>{const n=g.who?leadsFor(g.who).length:0;return `<article class="card">${pic(g.pn||g.name)}<div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a>${n?`<button type="button" class="lk" data-who="${esc(g.who)}">Tied to ${n} ${n===1?'secret':'secrets'}</button>`:''}</p></div></article>`}).join('')||(small.length?'':'<p>No one matches that search.</p>');
-  const mini=g=>`<article class="card mini"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`;
+  const LRC=g=>g.k==='climbers'?`<p class="lrc">Liferights ${LR} Ascension Labs</p>`:'';
+  const big=g=>{const n=g.who?leadsFor(g.who).length:0;return `<article class="card">${pic(g.pn||g.name)}<div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}${LRC(g)}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a>${n?`<button type="button" class="lk" data-who="${esc(g.who)}">Tied to ${n} ${n===1?'secret':'secrets'}</button>`:''}</p></div></article>`};
+  const mini=g=>`<article class="card mini">${picsFor(g.pn||g.name).length?pic(g.pn||g.name,'pic thumb'):''}<div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p>${tg(g)}${LRC(g)}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`;
   const lvl=g=>{const t=g.tags.find(t=>/^Level \d+/.test(t||''));return t?+t.slice(6):1e9};
   const sur=n=>n.trim().split(/\s+/).pop();
-  const others=small.filter(g=>g.k!=='beasts').sort((a,b)=>sur(a.name).localeCompare(sur(b.name))||a.name.localeCompare(b.name)),beasts=small.filter(g=>g.k==='beasts').sort((a,b)=>lvl(a)-lvl(b)||a.name.localeCompare(b.name));
-  grid2.innerHTML=others.map(mini).join('');grid3.innerHTML=beasts.map(mini).join('');
-  morehead.hidden=!others.length||!(big.length||beasts.length);morehead2.hidden=!beasts.length||!(big.length||others.length);
-  morehead.textContent=others.every(g=>g.k==='climbers')?'Other climbers':'Others';
-  morehead2.textContent='Common beasts and monsters';
+  const hasPic=g=>picsFor(g.pn||g.name).length>0;
+  let html='';
+  for(const [t,tl] of tops){
+    if(gkind!=='all'&&gkind!==t)continue;
+    let part='';
+    for(const [p,pl] of parts[t]){
+      if(gpart&&gpart!==p)continue;
+      let items=list.filter(g=>partOf(g)===p);if(!items.length)continue;
+      if(p==='other')items.sort((a,b)=>sur(a.name).localeCompare(sur(b.name))||a.name.localeCompare(b.name));
+      if(p==='unique'||p==='common')items.sort((a,b)=>lvl(a)-lvl(b)||a.name.localeCompare(b.name));
+      const body=p==='common'||p==='other'?`<div class="grid mini">${items.map(mini).join('')}</div>`:`${items.some(hasPic)?`<div class="grid">${items.filter(hasPic).map(big).join('')}</div>`:''}${items.some(g=>!hasPic(g))?`<div class="grid mini">${items.filter(g=>!hasPic(g)).map(mini).join('')}</div>`:''}`;
+      part+=`<h4 class="more">${esc(pl)} <span>${items.length}</span></h4>${body}`;
+    }
+    if(part)html+=(gkind==='all'?`<h3 class="gtop">${esc(tl)}</h3>`:'')+part;
+  }
+  galEl.innerHTML=html||'<p>No one matches that search.</p>';
+  stickMenu();
 }
-gchips.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){gkind=b.dataset.k;drawGallery()}});
+const stickMenu=()=>{gchips.style.top=Math.min(76,innerHeight-gchips.offsetHeight-16)+'px'};addEventListener('resize',stickMenu,{passive:true});
+gchips.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){gkind=b.dataset.k;gpart=b.dataset.part;drawGallery()}});
 gq.addEventListener('input',drawGallery);
+const godBoons=s=>s.e.filter(e=>/ (Lesser|Moderate|Greater) Boon$/.test(e.l)).map(e=>({tier:e.l.match(/ (\w+) Boon$/)[1],name:(e.x.match(/^([\w'-]+)/)||[])[1]||'',word:(e.x.match(/\(!(\w+)\)/)||[])[1]||'',daily:/once a day/.test(e.x),x:e.x.replace(/\s*\(!\w+\)/,'').replace(/^[\w'-]+ /,'').replace(/^./,c=>c.toUpperCase()),ref:`e-${e.n.replace('.','-')}`}));
+const godCurse=s=>{const e=s.e.find(e=>/ Curse$/.test(e.l));if(!e)return null;const m=e.x.match(/ lays (.+?), which (.+)$/);return m?{name:m[1].replace(/^the /,'The '),x:m[2].replace(/^./,c=>c.toUpperCase()),ref:`e-${e.n.replace('.','-')}`}:null};
 function buildGods(){
   const cards=[];
   for(const s of lb1())if(s.n>=47&&s.n<=70){const dom=(s.e.find(e=>/Domain$/.test(e.l))||{}).x||'';const rz=(dom.match(/raises (\w+)/)||[])[1];const ln=(s.d.match(/leans toward (?:the )?([^,.]+)/)||[])[1];
-    cards.push({v:s.n>=67,name:s.t,sub:s.d.replace(/^.*? is (an? |the )?/,'').replace(/,? and (he|she|they|it) leans? toward.*$/,'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase()),tags:[rz?'Raises '+rz:'',ln?'Leans toward the '+ln:''],sum:(s.e.find(e=>/Voice$/.test(e.l))||{}).x||'',ref:`e-${s.n}`})}
-  const html=g=>`<article class="card god${g.v?' void':''}"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="tags">${g.tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</p>${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`;
+    cards.push({n:s.n,v:s.n>=67,name:s.t,sub:s.d.replace(/^.*? is (an? |the )?/,'').replace(/,? and (he|she|they|it) leans? toward.*$/,'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase()),tags:[rz?'Raises '+rz:'',ln?'Leans toward the '+ln:''],sum:(s.e.find(e=>/Voice$/.test(e.l))||{}).x||'',ref:`e-${s.n}`,boons:godBoons(s),curse:godCurse(s)})}
+  const html=g=>`<article class="card god${g.v?' void':''}" id="god-${g.n}"><div class="cb"><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="tags">${g.tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</p>${g.sum?`<p class="sum">${esc(g.sum)}</p>`:''}${g.boons.length?`<div class="gb"><ul>${g.boons.map(b=>`<li><span class="tier">${esc(b.tier)}</span><span class="bnw"><button type="button" class="bn" data-boon="${g.n}" title="${esc(b.x)}">${esc(b.name)}</button>${b.daily?'<span class="dly">Daily</span>':''}</span></li>`).join('')}</ul>${g.curse?`<p class="gcur"><span class="tier">Curse</span><button type="button" class="bn cn" data-curse="${g.n}" title="${esc(g.curse.x)}">${esc(g.curse.name)}</button></p>`:''}</div>`:''}<p class="links"><a href="#${g.ref}" data-ref="${g.ref}">Lorebook entry</a></p></div></article>`;
   $('ggrid').innerHTML=cards.filter(g=>!g.v).map(html).join('');$('vgrid').innerHTML=cards.filter(g=>g.v).map(html).join('');
 }
-$('gods').addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
-for(const gx of[grid2,grid3])gx.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
-grid.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref);return}const w=e.target.closest('[data-who]');if(w){sf.value=w.dataset.who;drawSecrets();$('secrets').scrollIntoView({block:'start'})}});
+const flashTo=el=>{if(!el)return;el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+$('gods').addEventListener('click',e=>{const cu=e.target.closest('[data-curse]');if(cu){flashTo($('curse-'+cu.dataset.curse));return}const b=e.target.closest('[data-boon]');if(b){bt='all';bq.value='';drawBoons();flashTo($('boon-'+b.dataset.boon));return}const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
+galEl.addEventListener('click',e=>{const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref);return}const w=e.target.closest('[data-who]');if(w){sf.value=w.dataset.who;drawSecrets();$('secrets').scrollIntoView({block:'start'})}});
+
+/* boons */
+const bq=$('bq'),bchips=$('bchips'),bgrid=$('bgrid');
+let bgods=[],bt='all';
+function buildBoons(){
+  bgods=lb1().filter(s=>s.n>=47&&s.n<=70).map(s=>({n:s.n,v:s.n>=67,name:s.t,ln:(s.d.match(/leans toward (?:the )?([^,.]+)/)||[])[1]||'',boons:godBoons(s)}));
+  const c=sec1(73);
+  $('cgrid').innerHTML=c?c.e.filter(e=>/^Curse /.test(e.l)&&!/Curse (Causes|Kinds|Breach|Limit|Lifting|Duration|Effect|Secrecy|Exemptions|Wrong Face|Theft)$/.test(e.l)).map(e=>`<article class="card mini"><div class="cb"><h3>${esc(e.l.replace(/^Curse /,''))}</h3><p class="sub">${esc(e.x)}</p><p class="links"><a href="#e-${e.n.replace('.','-')}" data-ref="e-${e.n.replace('.','-')}">Lorebook entry</a></p></div></article>`).join(''):'';
+  const fine=c?c.e.filter(e=>/Curse (Exemptions|Wrong Face|Theft)$/.test(e.l)):[];
+  $('sgcurse').innerHTML=lb1().filter(s=>s.n>=47&&s.n<=70).map(s=>{const c=godCurse(s);if(!c)return'';const v=s.n>=67;const fp=fine.filter(e=>e.x.includes(c.name.replace(/^The /,'')));return `<article class="card mini curse${v?' void':''}" id="curse-${s.n}"><div class="cb"><h3>${esc(c.name)}</h3><p class="cg">${v?'Unregistered // ':''}Laid by <button type="button" class="bn" data-god="${s.n}">${esc(s.t)}</button></p><p class="sub">${esc(c.x)}</p>${fp.map(e=>`<p class="fine">${esc(e.x)}</p>`).join('')}<p class="links"><a href="#${c.ref}" data-ref="${c.ref}">Lorebook entry</a></p></div></article>`}).join('');
+  drawBoons();
+}
+const tierFav={Lesser:'75 favor',Moderate:'200 favor',Greater:'350 favor'};
+function drawBoons(){
+  const all=bgods.flatMap(g=>g.boons);
+  const opts=[['all','All Boons',all.length],['Lesser','Lesser',all.filter(b=>b.tier==='Lesser').length],['Moderate','Moderate',all.filter(b=>b.tier==='Moderate').length],['Greater','Greater',all.filter(b=>b.tier==='Greater').length],['daily','Daily',all.filter(b=>b.daily).length]];
+  bchips.innerHTML=opts.map(([k,t,n])=>`<button type="button" data-bt="${k}" aria-pressed="${k===bt}">${esc(t)} <span>${n}</span></button>`).join('');
+  if(!bgods.length){bgrid.innerHTML='<p class="count">Opening the lorebook…</p>';return}
+  const lq=bq.value.trim().toLowerCase();
+  bgrid.innerHTML=bgods.map(g=>{const bs=g.boons.filter(b=>(bt==='all'||b.tier===bt||(bt==='daily'&&b.daily))&&(!lq||has([g.name,g.ln,b.tier,b.name,b.word,b.x,b.daily?'daily':''].join(' '),lq)));if(!bs.length)return'';
+    return `<article class="bg${g.v?' void':''}" id="boon-${g.n}"><p class="gh"><button type="button" data-god="${g.n}">${esc(g.name)}</button>${g.v?'<span>Unregistered // Void</span>':''}</p>${bs.map(b=>`<div class="br"><span class="tier">${esc(b.tier)} · ${tierFav[b.tier]}</span><p><span class="bnw"><b>${esc(b.name)}</b>${b.daily?'<span class="dly">Daily</span>':''}</span> <code>!${esc(b.word)}</code></p><p>${esc(b.x)}</p></div>`).join('')}</article>`}).join('')||'<p>No Boons match that search.</p>';
+}
+bchips.addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){bt=b.dataset.bt;drawBoons()}});
+bq.addEventListener('input',drawBoons);
+bgrid.addEventListener('click',e=>{const b=e.target.closest('[data-god]');if(b)flashTo($('god-'+b.dataset.god))});
+for(const id of ['cgrid','sgcurse'])$(id).addEventListener('click',e=>{const g=e.target.closest('[data-god]');if(g){flashTo($('god-'+g.dataset.god));return}const a=e.target.closest('[data-ref]');if(a){e.preventDefault();openRef(a.dataset.ref)}});
+drawBoons();
 
 /* secrets */
 const sgrid=$('sgrid'),sf=$('sf');
@@ -811,7 +1012,7 @@ function drawSecrets(){
 sf.addEventListener('change',drawSecrets);
 sgrid.addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){open.add(o.dataset.open);if(o.dataset.open[0]==='s'){const n=+o.dataset.open.slice(1),pr=pairs.find(p=>p.s.n===n);open.add('l'+n);fullSecret.add(n);if(pr&&pr.l)fullSecret.add(pr.l.n);drawLore()}const id=o.closest('article').id;drawSecrets();drawGallery();document.getElementById(id)?.scrollIntoView({block:'nearest'});return}
-  const t=e.target.closest('[data-tie]');if(t){gkind='natives';gq.value=t.dataset.tie;drawGallery();$('people').scrollIntoView({block:'start'});return}
+  const t=e.target.closest('[data-tie]');if(t){gkind='npcs';gpart='natives';gq.value=t.dataset.tie;drawGallery();$('people').scrollIntoView({block:'start'});return}
   const pl=e.target.closest('[data-place]');if(pl&&P[pl.dataset.place]){sel=pl.dataset.place;drawMap();$('map').scrollIntoView({block:'start'});return}
   const a=e.target.closest('[data-ref]');if(a){e.preventDefault();const n=+a.dataset.ref.match(/e-(\d+)/)[1];openRef(a.dataset.ref)}
 });
@@ -824,7 +1025,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lb.hidde
 {const tt=$('totop');const upd=()=>tt.classList.toggle('show',window.scrollY>window.innerHeight*.8);addEventListener('scroll',upd,{passive:true});upd();
 tt.addEventListener('click',()=>{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:m?'auto':'smooth'});const n=document.querySelector('nav a');n&&n.focus({preventScroll:true})})}
 {if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.glt').forEach((g,i)=>setTimeout(()=>setInterval(()=>{g.textContent='1';g.classList.add('on');setTimeout(()=>{g.textContent='0';g.classList.remove('on')},380)},3000),i*1100))}
-$('faqs').innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+const STATS=[['Might','#ff5a4e','Fighting, force, and endurance'],['Subterfuge','#4fb6c2','Lying, stealth, theft, and spotting tricks'],['Arcana','#b48cff','Hidden knowledge, investigation, and resisting the unnatural'],['Gravitas','#ffb547','Persuasion, command, and seduction'],['Will','#c8f02c','Intimidation, interrogation, and holding out']];
+const statsHtml=()=>`<p>Every Climber is measured by five stats. An ordinary person sits at about <b class="st3">3</b> in each, so anything higher is worth watching.</p><ul class="stats">${STATS.map(([n,c,d],i)=>`<li style="--c:${c};--i:${i}"><span class="sn"><i aria-hidden="true">${n[0]}</i>${n}</span><span class="sd">${d}</span></li>`).join('')}</ul>`;
+$('faqs').innerHTML=faqs.map(([g,qs])=>`<div><h3>${esc(g)}</h3><div class="fq">${qs.map(f=>`<details${f[0]==='How are Climbers measured?'?' class="statq"':''}><summary>${gcx(f[0])}</summary>${f[0]==='How are Climbers measured?'?statsHtml():`<p>${gcx(f[1])}</p>`}</details>`).join('')}</div></div>`).join('');
 }
 </script>
 </body>
